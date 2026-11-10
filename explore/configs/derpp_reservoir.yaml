@@ -1,0 +1,27 @@
+_base_: ../../configs/base.yaml
+run:
+  name: revision_derpp_reservoir
+  output_root: explore/outputs/runs
+model:
+  stage: 7
+seed: 12
+training:
+  learning_rate: 2.0e-05
+replay:
+  selection: reservoir
+  logit_source: trajectory
+  distillation_type: mse
+  temperature: 1.0
+  label_smoothing: 0.0
+explore:
+  method: derpp_reservoir
+  features:
+    fusion: false
+    class_balance: false
+    lora: false
+    replay: true
+    anchoring: true
+    contrastive: false
+  train_fraction: 1.0
+  evaluate_unseen: true
+  target_probe: true

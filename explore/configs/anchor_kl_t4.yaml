@@ -1,0 +1,27 @@
+_base_: ../../configs/base.yaml
+run:
+  name: revision_anchor_kl_t4
+  output_root: explore/outputs/runs
+model:
+  stage: 7
+seed: 12
+training:
+  learning_rate: 0.0001
+replay:
+  selection: balanced
+  logit_source: checkpoint
+  distillation_type: kl
+  temperature: 4.0
+  label_smoothing: 0.0
+explore:
+  method: anchor_kl_t4
+  features:
+    fusion: true
+    class_balance: true
+    lora: true
+    replay: true
+    anchoring: true
+    contrastive: false
+  train_fraction: 1.0
+  evaluate_unseen: true
+  target_probe: true

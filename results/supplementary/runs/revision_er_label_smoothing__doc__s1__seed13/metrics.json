@@ -1,0 +1,4158 @@
+{
+  "experiment": "revision_er_label_smoothing",
+  "protocol": "paper_target_aware",
+  "corpus": "doc",
+  "sequence": "s1",
+  "seed": 13,
+  "method": "er_label_smoothing",
+  "architecture": {
+    "stage": 7,
+    "target_aware_fusion": true,
+    "class_balanced_objective": true,
+    "lora": true,
+    "lora_module_count": 24,
+    "replay": true,
+    "dark_distillation": false,
+    "supervised_contrastive": false,
+    "update_aware_controller": false
+  },
+  "features": {
+    "fusion": true,
+    "class_balance": true,
+    "lora": true,
+    "replay": true,
+    "anchoring": false,
+    "contrastive": false
+  },
+  "parameters": {
+    "total_parameters": 113910531,
+    "trainable_parameters": 4428291,
+    "trainable_fraction": 0.03887516774019779
+  },
+  "memory": {
+    "size": 512,
+    "samples_per_task": 64,
+    "selection": "balanced",
+    "logit_source": "checkpoint",
+    "fixed_reservoir_capacity": null,
+    "reservoir_unique_observations": 0,
+    "reservoir_dedup_identity_count": 0,
+    "payload_bytes": 3426304,
+    "approx_record_python_overhead_bytes": 513067,
+    "approx_tracking_python_overhead_bytes": 84838,
+    "approx_payload_plus_python_bytes": 4024209,
+    "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+    "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+    "label_counts": {
+      "0": 176,
+      "1": 168,
+      "2": 168
+    },
+    "task_label_counts": {
+      "0": {
+        "0": 22,
+        "1": 21,
+        "2": 21
+      },
+      "1": {
+        "2": 21,
+        "0": 22,
+        "1": 21
+      },
+      "2": {
+        "1": 21,
+        "2": 21,
+        "0": 22
+      },
+      "3": {
+        "1": 21,
+        "2": 21,
+        "0": 22
+      },
+      "4": {
+        "1": 21,
+        "0": 22,
+        "2": 21
+      },
+      "5": {
+        "2": 21,
+        "0": 22,
+        "1": 21
+      },
+      "6": {
+        "0": 22,
+        "2": 21,
+        "1": 21
+      },
+      "7": {
+        "0": 22,
+        "2": 21,
+        "1": 21
+      }
+    },
+    "teacher_diagnostics": {
+      "entropy_nats_mean": 0.3365868926048279,
+      "normalized_entropy_mean": 0.30637457966804504,
+      "confidence_mean": 0.8716551065444946,
+      "probability_margin_mean": 0.7730265259742737,
+      "logit_margin_mean": 3.4167652130126953,
+      "non_label_probability_mean": 0.15989874303340912,
+      "label_error_rate": 0.0859375,
+      "confidence_gt_0_99_fraction": 0.25390625
+    },
+    "exposures": {
+      "ce": {
+        "total_record_draws": 232710,
+        "unique_records_drawn": 448,
+        "maximum_draws": 1415,
+        "mean_draws_among_drawn_records": 519.4419642857143
+      },
+      "kd": {
+        "total_record_draws": 0,
+        "unique_records_drawn": 0,
+        "maximum_draws": 0,
+        "mean_draws_among_drawn_records": 0.0
+      }
+    },
+    "trajectory_selected_but_not_observed": 0
+  },
+  "matrix": [
+    [
+      0.6051214646957342,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.5150610863515129,
+      0.682921225578261,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.4998898379504462,
+      0.5968789658819057,
+      0.5708866608854497,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.5175912536463968,
+      0.6086884095541462,
+      0.5379604108595806,
+      0.5755763805125139,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      0.5240548871063577,
+      0.6095322741508692,
+      0.5252065747500773,
+      0.5227643297392994,
+      0.656150774073588,
+      null,
+      null,
+      null
+    ],
+    [
+      0.5188683225228076,
+      0.6432218797799237,
+      0.509048437482505,
+      0.5565976448016658,
+      0.6908170160314242,
+      0.6711953343025684,
+      null,
+      null
+    ],
+    [
+      0.5033373071654504,
+      0.6622509403846277,
+      0.506138930521505,
+      0.5335110599633813,
+      0.6670032162051379,
+      0.6430197945790835,
+      0.6414497769428494,
+      null
+    ],
+    [
+      0.5078317370671269,
+      0.6534429587593001,
+      0.5123760081579679,
+      0.558596649145355,
+      0.6717483695077329,
+      0.6581487831816888,
+      0.638059054220664,
+      0.7219511515637366
+    ]
+  ],
+  "history": [
+    {
+      "after_task": 1,
+      "best_epoch": 7,
+      "best_dev_macro_f1": 0.6608036890645587,
+      "losses": {
+        "current_ce": 0.5853360595526519,
+        "total": 0.5853360595526519,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 64,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 428288,
+        "approx_record_python_overhead_bytes": 64523,
+        "approx_tracking_python_overhead_bytes": 3626,
+        "approx_payload_plus_python_bytes": 496437,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 22,
+          "1": 21,
+          "2": 21
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.6468759775161743,
+          "normalized_entropy_mean": 0.5888118743896484,
+          "confidence_mean": 0.720939040184021,
+          "probability_margin_mean": 0.5164048671722412,
+          "logit_margin_mean": 1.6444212198257446,
+          "non_label_probability_mean": 0.3959062099456787,
+          "label_error_rate": 0.28125,
+          "confidence_gt_0_99_fraction": 0.015625
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.6721728081321474,
+          "macro_f1": 0.6051214646957342,
+          "weighted_f1": 0.6902145198122571,
+          "macro_precision": 0.598185086275035,
+          "macro_recall": 0.633422643281031,
+          "per_class_f1": {
+            "FAVOR": 0.48823529411764705,
+            "AGAINST": 0.523943661971831,
+            "NONE": 0.8031854379977247
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5934692025184631,
+            "normalized_entropy_mean": 0.5401989221572876,
+            "confidence_mean": 0.7448315620422363,
+            "probability_margin_mean": 0.5595969557762146,
+            "logit_margin_mean": 2.058952569961548,
+            "non_label_probability_mean": 0.39622554183006287,
+            "label_error_rate": 0.32782718539237976,
+            "confidence_gt_0_99_fraction": 0.11817026883363724
+          },
+          "accuracy_pct": 67.21728081321474,
+          "macro_f1_pct": 60.51214646957342,
+          "weighted_f1_pct": 69.02145198122571,
+          "macro_precision_pct": 59.8185086275035,
+          "macro_recall_pct": 63.342264328103106,
+          "per_class_f1_pct": {
+            "FAVOR": 48.8235294117647,
+            "AGAINST": 52.394366197183096,
+            "NONE": 80.31854379977247
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.5090311986863711,
+          "macro_f1": 0.4020948308558408,
+          "weighted_f1": 0.47328853502178475,
+          "macro_precision": 0.41845004668534075,
+          "macro_recall": 0.46578037530272676,
+          "per_class_f1": {
+            "FAVOR": 0.03550295857988166,
+            "AGAINST": 0.5104761904761905,
+            "NONE": 0.6603053435114504
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6768617630004883,
+            "normalized_entropy_mean": 0.6161060929298401,
+            "confidence_mean": 0.7169459462165833,
+            "probability_margin_mean": 0.5129874348640442,
+            "logit_margin_mean": 1.5559513568878174,
+            "non_label_probability_mean": 0.5320128798484802,
+            "label_error_rate": 0.4909687936306,
+            "confidence_gt_0_99_fraction": 0.02298850566148758
+          },
+          "accuracy_pct": 50.90311986863711,
+          "macro_f1_pct": 40.20948308558408,
+          "weighted_f1_pct": 47.328853502178475,
+          "macro_precision_pct": 41.845004668534074,
+          "macro_recall_pct": 46.578037530272674,
+          "per_class_f1_pct": {
+            "FAVOR": 3.5502958579881656,
+            "AGAINST": 51.04761904761905,
+            "NONE": 66.03053435114504
+          },
+          "gain_over_initial_macro_f1": 0.1899873429331355
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.6019151846785226,
+          "macro_f1": 0.42389386868297274,
+          "weighted_f1": 0.5650974294884618,
+          "macro_precision": 0.4275926146445735,
+          "macro_recall": 0.4542840806232169,
+          "per_class_f1": {
+            "FAVOR": 0.017857142857142856,
+            "AGAINST": 0.5199240986717267,
+            "NONE": 0.7339003645200486
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6532120108604431,
+            "normalized_entropy_mean": 0.5945791602134705,
+            "confidence_mean": 0.7248022556304932,
+            "probability_margin_mean": 0.5191608667373657,
+            "logit_margin_mean": 1.5956048965454102,
+            "non_label_probability_mean": 0.46098580956459045,
+            "label_error_rate": 0.398084819316864,
+            "confidence_gt_0_99_fraction": 0.020519835874438286
+          },
+          "accuracy_pct": 60.191518467852255,
+          "macro_f1_pct": 42.38938686829727,
+          "weighted_f1_pct": 56.509742948846174,
+          "macro_precision_pct": 42.759261464457346,
+          "macro_recall_pct": 45.428408062321694,
+          "per_class_f1_pct": {
+            "FAVOR": 1.7857142857142856,
+            "AGAINST": 51.992409867172675,
+            "NONE": 73.39003645200486
+          },
+          "gain_over_initial_macro_f1": 0.17212981375985842
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.6098654708520179,
+          "macro_f1": 0.4196553796995733,
+          "weighted_f1": 0.545889846721699,
+          "macro_precision": 0.46644719790339934,
+          "macro_recall": 0.4573306214434351,
+          "per_class_f1": {
+            "FAVOR": 0.08839779005524862,
+            "AGAINST": 0.3724137931034483,
+            "NONE": 0.798154555940023
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6917408108711243,
+            "normalized_entropy_mean": 0.6296496391296387,
+            "confidence_mean": 0.7018291354179382,
+            "probability_margin_mean": 0.4955396056175232,
+            "logit_margin_mean": 1.5985605716705322,
+            "non_label_probability_mean": 0.45474493503570557,
+            "label_error_rate": 0.3901345431804657,
+            "confidence_gt_0_99_fraction": 0.03736920654773712
+          },
+          "accuracy_pct": 60.98654708520179,
+          "macro_f1_pct": 41.96553796995733,
+          "weighted_f1_pct": 54.58898467216991,
+          "macro_precision_pct": 46.644719790339934,
+          "macro_recall_pct": 45.73306214434351,
+          "per_class_f1_pct": {
+            "FAVOR": 8.83977900552486,
+            "AGAINST": 37.24137931034483,
+            "NONE": 79.8154555940023
+          },
+          "gain_over_initial_macro_f1": 0.17650764799312132
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6056338028169014,
+          "macro_f1": 0.42023243528790283,
+          "weighted_f1": 0.5139968176730749,
+          "macro_precision": 0.38395659582100256,
+          "macro_recall": 0.4775811949724993,
+          "per_class_f1": {
+            "FAVOR": 0.0,
+            "AGAINST": 0.5,
+            "NONE": 0.7606973058637084
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5786961913108826,
+            "normalized_entropy_mean": 0.5267519354820251,
+            "confidence_mean": 0.7503494024276733,
+            "probability_margin_mean": 0.5495606660842896,
+            "logit_margin_mean": 1.934807538986206,
+            "non_label_probability_mean": 0.4560530185699463,
+            "label_error_rate": 0.39436620473861694,
+            "confidence_gt_0_99_fraction": 0.09054326266050339
+          },
+          "accuracy_pct": 60.56338028169014,
+          "macro_f1_pct": 42.02324352879028,
+          "weighted_f1_pct": 51.39968176730749,
+          "macro_precision_pct": 38.39565958210026,
+          "macro_recall_pct": 47.75811949724993,
+          "per_class_f1_pct": {
+            "FAVOR": 0.0,
+            "AGAINST": 50.0,
+            "NONE": 76.06973058637084
+          },
+          "gain_over_initial_macro_f1": 0.19515323774381957
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.5935613682092555,
+          "macro_f1": 0.3763929697753227,
+          "weighted_f1": 0.4898412467518279,
+          "macro_precision": 0.7155086753802644,
+          "macro_recall": 0.41686226456341396,
+          "per_class_f1": {
+            "FAVOR": 0.05042016806722689,
+            "AGAINST": 0.3375,
+            "NONE": 0.7412587412587412
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5362422466278076,
+            "normalized_entropy_mean": 0.48810872435569763,
+            "confidence_mean": 0.7852832078933716,
+            "probability_margin_mean": 0.6239150166511536,
+            "logit_margin_mean": 2.1191799640655518,
+            "non_label_probability_mean": 0.44032225012779236,
+            "label_error_rate": 0.4064386188983917,
+            "confidence_gt_0_99_fraction": 0.05231388285756111
+          },
+          "accuracy_pct": 59.356136820925556,
+          "macro_f1_pct": 37.63929697753227,
+          "weighted_f1_pct": 48.98412467518279,
+          "macro_precision_pct": 71.55086753802644,
+          "macro_recall_pct": 41.686226456341394,
+          "per_class_f1_pct": {
+            "FAVOR": 5.042016806722689,
+            "AGAINST": 33.75,
+            "NONE": 74.12587412587412
+          },
+          "gain_over_initial_macro_f1": 0.07163327356104943
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6122733612273361,
+          "macro_f1": 0.31879694756805993,
+          "weighted_f1": 0.4956913631877018,
+          "macro_precision": 0.42014431654903445,
+          "macro_recall": 0.3683888704990989,
+          "per_class_f1": {
+            "FAVOR": 0.0,
+            "AGAINST": 0.19801980198019803,
+            "NONE": 0.7583710407239819
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5032384991645813,
+            "normalized_entropy_mean": 0.4580674171447754,
+            "confidence_mean": 0.8076354265213013,
+            "probability_margin_mean": 0.6727710962295532,
+            "logit_margin_mean": 2.4179272651672363,
+            "non_label_probability_mean": 0.41006243228912354,
+            "label_error_rate": 0.38772663474082947,
+            "confidence_gt_0_99_fraction": 0.0850767120718956
+          },
+          "accuracy_pct": 61.22733612273361,
+          "macro_f1_pct": 31.879694756805993,
+          "weighted_f1_pct": 49.56913631877018,
+          "macro_precision_pct": 42.01443165490345,
+          "macro_recall_pct": 36.83888704990989,
+          "per_class_f1_pct": {
+            "FAVOR": 0.0,
+            "AGAINST": 19.801980198019802,
+            "NONE": 75.83710407239819
+          },
+          "gain_over_initial_macro_f1": 0.13869968827616977
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.5780730897009967,
+          "macro_f1": 0.2619803412670995,
+          "weighted_f1": 0.43550459578739087,
+          "macro_precision": 0.3351346226772847,
+          "macro_recall": 0.3398114167202991,
+          "per_class_f1": {
+            "FAVOR": 0.03305785123966942,
+            "AGAINST": 0.013333333333333334,
+            "NONE": 0.7395498392282959
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4029504656791687,
+            "normalized_entropy_mean": 0.3667813241481781,
+            "confidence_mean": 0.865700364112854,
+            "probability_margin_mean": 0.7652838230133057,
+            "logit_margin_mean": 2.706509590148926,
+            "non_label_probability_mean": 0.43436840176582336,
+            "label_error_rate": 0.42192691564559937,
+            "confidence_gt_0_99_fraction": 0.05315614491701126
+          },
+          "accuracy_pct": 57.80730897009967,
+          "macro_f1_pct": 26.198034126709953,
+          "weighted_f1_pct": 43.55045957873909,
+          "macro_precision_pct": 33.51346226772847,
+          "macro_recall_pct": 33.981141672029906,
+          "per_class_f1_pct": {
+            "FAVOR": 3.3057851239669422,
+            "AGAINST": 1.3333333333333335,
+            "NONE": 73.95498392282958
+          },
+          "gain_over_initial_macro_f1": -0.05111884780108178
+        }
+      ],
+      "accuracy": 0.6721728081321474,
+      "macro_f1": 0.6051214646957342,
+      "weighted_f1": 0.6902145198122571,
+      "macro_precision": 0.598185086275035,
+      "macro_recall": 0.633422643281031,
+      "per_class_f1": {
+        "FAVOR": 0.48823529411764705,
+        "AGAINST": 0.523943661971831,
+        "NONE": 0.8031854379977247
+      },
+      "accuracy_pct": 67.21728081321474,
+      "macro_f1_pct": 60.51214646957342,
+      "weighted_f1_pct": 69.02145198122571,
+      "macro_precision_pct": 59.8185086275035,
+      "macro_recall_pct": 63.342264328103106,
+      "per_class_f1_pct": {
+        "FAVOR": 48.8235294117647,
+        "AGAINST": 52.394366197183096,
+        "NONE": 80.31854379977247
+      },
+      "mean_old_target_macro_f1": null,
+      "new_target_macro_f1": 0.6051214646957342,
+      "mean_unseen_macro_f1": 0.3747209675909674
+    },
+    {
+      "after_task": 2,
+      "best_epoch": 6,
+      "best_dev_macro_f1": 0.7263526803275758,
+      "losses": {
+        "current_ce": 0.5349754110120591,
+        "replay_ce": 0.3419205293768928,
+        "total": 0.876895941950026,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 128,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 856576,
+        "approx_record_python_overhead_bytes": 128523,
+        "approx_tracking_python_overhead_bytes": 15242,
+        "approx_payload_plus_python_bytes": 1000341,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 44,
+          "1": 42,
+          "2": 42
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.5748977065086365,
+          "normalized_entropy_mean": 0.5232944488525391,
+          "confidence_mean": 0.7596930861473083,
+          "probability_margin_mean": 0.5860570669174194,
+          "logit_margin_mean": 2.0347893238067627,
+          "non_label_probability_mean": 0.3113478720188141,
+          "label_error_rate": 0.1875,
+          "confidence_gt_0_99_fraction": 0.046875
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 32805,
+            "unique_records_drawn": 64,
+            "maximum_draws": 516,
+            "mean_draws_among_drawn_records": 512.578125
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.5959339263024143,
+          "macro_f1": 0.5150610863515129,
+          "weighted_f1": 0.6161342592540491,
+          "macro_precision": 0.5572327044025157,
+          "macro_recall": 0.5556026862671742,
+          "per_class_f1": {
+            "FAVOR": 0.42731277533039647,
+            "AGAINST": 0.36293436293436293,
+            "NONE": 0.7549361207897793
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5080154538154602,
+            "normalized_entropy_mean": 0.46241557598114014,
+            "confidence_mean": 0.791151762008667,
+            "probability_margin_mean": 0.6298379302024841,
+            "logit_margin_mean": 2.257957935333252,
+            "non_label_probability_mean": 0.434030681848526,
+            "label_error_rate": 0.4040660858154297,
+            "confidence_gt_0_99_fraction": 0.08640406280755997
+          },
+          "accuracy_pct": 59.593392630241425,
+          "macro_f1_pct": 51.50610863515129,
+          "weighted_f1_pct": 61.61342592540491,
+          "macro_precision_pct": 55.72327044025157,
+          "macro_recall_pct": 55.56026862671742,
+          "per_class_f1_pct": {
+            "FAVOR": 42.731277533039645,
+            "AGAINST": 36.293436293436294,
+            "NONE": 75.49361207897793
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6945812807881774,
+          "macro_f1": 0.682921225578261,
+          "weighted_f1": 0.7074916280369514,
+          "macro_precision": 0.7004266790356205,
+          "macro_recall": 0.7056083247908109,
+          "per_class_f1": {
+            "FAVOR": 0.5994694960212201,
+            "AGAINST": 0.6687116564417178,
+            "NONE": 0.7805825242718447
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5509353876113892,
+            "normalized_entropy_mean": 0.5014829635620117,
+            "confidence_mean": 0.7704645395278931,
+            "probability_margin_mean": 0.5960701704025269,
+            "logit_margin_mean": 2.062920570373535,
+            "non_label_probability_mean": 0.3766549825668335,
+            "label_error_rate": 0.3054187297821045,
+            "confidence_gt_0_99_fraction": 0.06403940916061401
+          },
+          "accuracy_pct": 69.45812807881774,
+          "macro_f1_pct": 68.29212255782609,
+          "weighted_f1_pct": 70.74916280369514,
+          "macro_precision_pct": 70.04266790356205,
+          "macro_recall_pct": 70.56083247908109,
+          "per_class_f1_pct": {
+            "FAVOR": 59.94694960212201,
+            "AGAINST": 66.87116564417178,
+            "NONE": 78.05825242718447
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.53077975376197,
+          "macro_f1": 0.4055671218000057,
+          "weighted_f1": 0.49156728184743187,
+          "macro_precision": 0.48459582599639245,
+          "macro_recall": 0.49835045579103165,
+          "per_class_f1": {
+            "FAVOR": 0.3541666666666667,
+            "AGAINST": 0.11406844106463879,
+            "NONE": 0.7484662576687117
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5967022180557251,
+            "normalized_entropy_mean": 0.543141782283783,
+            "confidence_mean": 0.7482447624206543,
+            "probability_margin_mean": 0.5560163855552673,
+            "logit_margin_mean": 1.7791781425476074,
+            "non_label_probability_mean": 0.5020928978919983,
+            "label_error_rate": 0.46922025084495544,
+            "confidence_gt_0_99_fraction": 0.03419972583651543
+          },
+          "accuracy_pct": 53.077975376196996,
+          "macro_f1_pct": 40.556712180000574,
+          "weighted_f1_pct": 49.15672818474319,
+          "macro_precision_pct": 48.45958259963925,
+          "macro_recall_pct": 49.835045579103166,
+          "per_class_f1_pct": {
+            "FAVOR": 35.41666666666667,
+            "AGAINST": 11.406844106463879,
+            "NONE": 74.84662576687117
+          },
+          "gain_over_initial_macro_f1": 0.15380306687689138
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.6278026905829597,
+          "macro_f1": 0.4470077653176245,
+          "weighted_f1": 0.5709162224541495,
+          "macro_precision": 0.5505270251463145,
+          "macro_recall": 0.4853172546932263,
+          "per_class_f1": {
+            "FAVOR": 0.49014084507042255,
+            "AGAINST": 0.06993006993006994,
+            "NONE": 0.780952380952381
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5677462816238403,
+            "normalized_entropy_mean": 0.5167849063873291,
+            "confidence_mean": 0.7687816023826599,
+            "probability_margin_mean": 0.593586802482605,
+            "logit_margin_mean": 1.9821416139602661,
+            "non_label_probability_mean": 0.4241233170032501,
+            "label_error_rate": 0.37219730019569397,
+            "confidence_gt_0_99_fraction": 0.06128549948334694
+          },
+          "accuracy_pct": 62.78026905829597,
+          "macro_f1_pct": 44.70077653176245,
+          "weighted_f1_pct": 57.09162224541495,
+          "macro_precision_pct": 55.05270251463145,
+          "macro_recall_pct": 48.53172546932263,
+          "per_class_f1_pct": {
+            "FAVOR": 49.014084507042256,
+            "AGAINST": 6.993006993006993,
+            "NONE": 78.0952380952381
+          },
+          "gain_over_initial_macro_f1": 0.20386003361117253
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6217303822937625,
+          "macro_f1": 0.49403123272526256,
+          "weighted_f1": 0.5722459216326149,
+          "macro_precision": 0.5995803233574132,
+          "macro_recall": 0.5233244470532606,
+          "per_class_f1": {
+            "FAVOR": 0.4701492537313433,
+            "AGAINST": 0.21333333333333335,
+            "NONE": 0.7986111111111112
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.550966739654541,
+            "normalized_entropy_mean": 0.5015115141868591,
+            "confidence_mean": 0.7728102803230286,
+            "probability_margin_mean": 0.6043882369995117,
+            "logit_margin_mean": 2.177539348602295,
+            "non_label_probability_mean": 0.42239657044410706,
+            "label_error_rate": 0.37826961278915405,
+            "confidence_gt_0_99_fraction": 0.1006036251783371
+          },
+          "accuracy_pct": 62.17303822937625,
+          "macro_f1_pct": 49.40312327252626,
+          "weighted_f1_pct": 57.22459216326149,
+          "macro_precision_pct": 59.958032335741315,
+          "macro_recall_pct": 52.33244470532606,
+          "per_class_f1_pct": {
+            "FAVOR": 47.01492537313433,
+            "AGAINST": 21.333333333333336,
+            "NONE": 79.86111111111111
+          },
+          "gain_over_initial_macro_f1": 0.26895203518117927
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.6217303822937625,
+          "macro_f1": 0.4747863247863247,
+          "weighted_f1": 0.5734432234432234,
+          "macro_precision": 0.6255751233377776,
+          "macro_recall": 0.4883187785486636,
+          "per_class_f1": {
+            "FAVOR": 0.4083333333333333,
+            "AGAINST": 0.23076923076923078,
+            "NONE": 0.7852564102564102
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5550839900970459,
+            "normalized_entropy_mean": 0.5052592158317566,
+            "confidence_mean": 0.7693127989768982,
+            "probability_margin_mean": 0.5961479544639587,
+            "logit_margin_mean": 2.0701754093170166,
+            "non_label_probability_mean": 0.42006704211235046,
+            "label_error_rate": 0.37826961278915405,
+            "confidence_gt_0_99_fraction": 0.05432595685124397
+          },
+          "accuracy_pct": 62.17303822937625,
+          "macro_f1_pct": 47.47863247863247,
+          "weighted_f1_pct": 57.34432234432234,
+          "macro_precision_pct": 62.557512333777765,
+          "macro_recall_pct": 48.83187785486636,
+          "per_class_f1_pct": {
+            "FAVOR": 40.833333333333336,
+            "AGAINST": 23.076923076923077,
+            "NONE": 78.52564102564102
+          },
+          "gain_over_initial_macro_f1": 0.17002662857205142
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6680613668061367,
+          "macro_f1": 0.5224600893393403,
+          "weighted_f1": 0.6277010604232849,
+          "macro_precision": 0.6248805750595229,
+          "macro_recall": 0.5094863430184217,
+          "per_class_f1": {
+            "FAVOR": 0.3925233644859813,
+            "AGAINST": 0.3793103448275862,
+            "NONE": 0.7955465587044535
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5112592577934265,
+            "normalized_entropy_mean": 0.46536821126937866,
+            "confidence_mean": 0.7931542992591858,
+            "probability_margin_mean": 0.6444501876831055,
+            "logit_margin_mean": 2.428091049194336,
+            "non_label_probability_mean": 0.37760087847709656,
+            "label_error_rate": 0.33193862438201904,
+            "confidence_gt_0_99_fraction": 0.12273361533880234
+          },
+          "accuracy_pct": 66.80613668061368,
+          "macro_f1_pct": 52.24600893393403,
+          "weighted_f1_pct": 62.770106042328486,
+          "macro_precision_pct": 62.48805750595229,
+          "macro_recall_pct": 50.94863430184217,
+          "per_class_f1_pct": {
+            "FAVOR": 39.25233644859813,
+            "AGAINST": 37.93103448275862,
+            "NONE": 79.55465587044534
+          },
+          "gain_over_initial_macro_f1": 0.34236283004745016
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.6179401993355482,
+          "macro_f1": 0.4418613856821299,
+          "weighted_f1": 0.5616474842089013,
+          "macro_precision": 0.6330743426569977,
+          "macro_recall": 0.4587606270350589,
+          "per_class_f1": {
+            "FAVOR": 0.3288888888888889,
+            "AGAINST": 0.21686746987951808,
+            "NONE": 0.7798277982779828
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5888181328773499,
+            "normalized_entropy_mean": 0.5359653234481812,
+            "confidence_mean": 0.7601386904716492,
+            "probability_margin_mean": 0.5873129367828369,
+            "logit_margin_mean": 1.9608087539672852,
+            "non_label_probability_mean": 0.4305116832256317,
+            "label_error_rate": 0.38205981254577637,
+            "confidence_gt_0_99_fraction": 0.03820598125457764
+          },
+          "accuracy_pct": 61.79401993355482,
+          "macro_f1_pct": 44.18613856821299,
+          "weighted_f1_pct": 56.164748420890135,
+          "macro_precision_pct": 63.30743426569977,
+          "macro_recall_pct": 45.87606270350589,
+          "per_class_f1_pct": {
+            "FAVOR": 32.88888888888889,
+            "AGAINST": 21.686746987951807,
+            "NONE": 77.98277982779828
+          },
+          "gain_over_initial_macro_f1": 0.1287621966139486
+        }
+      ],
+      "accuracy": 0.6389684813753582,
+      "macro_f1": 0.6010944598363791,
+      "weighted_f1": 0.6577831653892443,
+      "macro_precision": 0.6296037916548101,
+      "macro_recall": 0.6313092820630738,
+      "per_class_f1": {
+        "FAVOR": 0.5054151624548736,
+        "AGAINST": 0.5333333333333333,
+        "NONE": 0.7645348837209303
+      },
+      "accuracy_pct": 63.89684813753582,
+      "macro_f1_pct": 60.10944598363791,
+      "weighted_f1_pct": 65.77831653892443,
+      "macro_precision_pct": 62.96037916548101,
+      "macro_recall_pct": 63.13092820630738,
+      "per_class_f1_pct": {
+        "FAVOR": 50.54151624548736,
+        "AGAINST": 53.333333333333336,
+        "NONE": 76.45348837209302
+      },
+      "mean_old_target_macro_f1": 0.5150610863515129,
+      "new_target_macro_f1": 0.682921225578261,
+      "mean_unseen_macro_f1": 0.46428565327511456
+    },
+    {
+      "after_task": 3,
+      "best_epoch": 13,
+      "best_dev_macro_f1": 0.676096668667728,
+      "losses": {
+        "current_ce": 0.5393977271540771,
+        "replay_ce": 0.3278724607967195,
+        "total": 0.8672701891452547,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 192,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 1284864,
+        "approx_record_python_overhead_bytes": 192523,
+        "approx_tracking_python_overhead_bytes": 27026,
+        "approx_payload_plus_python_bytes": 1504413,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 66,
+          "1": 63,
+          "2": 63
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.4757978022098541,
+          "normalized_entropy_mean": 0.43308982253074646,
+          "confidence_mean": 0.8055529594421387,
+          "probability_margin_mean": 0.6620428562164307,
+          "logit_margin_mean": 2.5126888751983643,
+          "non_label_probability_mean": 0.25038084387779236,
+          "label_error_rate": 0.1510416716337204,
+          "confidence_gt_0_99_fraction": 0.1041666641831398
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 72210,
+            "unique_records_drawn": 128,
+            "maximum_draws": 854,
+            "mean_draws_among_drawn_records": 564.140625
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.567979669631512,
+          "macro_f1": 0.4998898379504462,
+          "weighted_f1": 0.5926539621144185,
+          "macro_precision": 0.5298529016126224,
+          "macro_recall": 0.5379288527981338,
+          "per_class_f1": {
+            "FAVOR": 0.40625,
+            "AGAINST": 0.3745583038869258,
+            "NONE": 0.7188612099644128
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5794675946235657,
+            "normalized_entropy_mean": 0.527454137802124,
+            "confidence_mean": 0.7615794539451599,
+            "probability_margin_mean": 0.584324836730957,
+            "logit_margin_mean": 1.9162416458129883,
+            "non_label_probability_mean": 0.46952712535858154,
+            "label_error_rate": 0.4320203363895416,
+            "confidence_gt_0_99_fraction": 0.040660735219717026
+          },
+          "accuracy_pct": 56.797966963151204,
+          "macro_f1_pct": 49.988983795044625,
+          "weighted_f1_pct": 59.265396211441846,
+          "macro_precision_pct": 52.98529016126224,
+          "macro_recall_pct": 53.79288527981338,
+          "per_class_f1_pct": {
+            "FAVOR": 40.625,
+            "AGAINST": 37.455830388692576,
+            "NONE": 71.88612099644128
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6026272577996716,
+          "macro_f1": 0.5968789658819057,
+          "weighted_f1": 0.6140714660918689,
+          "macro_precision": 0.625830279456419,
+          "macro_recall": 0.627803050185169,
+          "per_class_f1": {
+            "FAVOR": 0.5315068493150685,
+            "AGAINST": 0.5953002610966057,
+            "NONE": 0.6638297872340425
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5420028567314148,
+            "normalized_entropy_mean": 0.4933522641658783,
+            "confidence_mean": 0.7807310223579407,
+            "probability_margin_mean": 0.6171557307243347,
+            "logit_margin_mean": 2.077773332595825,
+            "non_label_probability_mean": 0.4327578842639923,
+            "label_error_rate": 0.3973727524280548,
+            "confidence_gt_0_99_fraction": 0.031198685988783836
+          },
+          "accuracy_pct": 60.26272577996716,
+          "macro_f1_pct": 59.68789658819057,
+          "weighted_f1_pct": 61.40714660918689,
+          "macro_precision_pct": 62.5830279456419,
+          "macro_recall_pct": 62.7803050185169,
+          "per_class_f1_pct": {
+            "FAVOR": 53.15068493150685,
+            "AGAINST": 59.530026109660575,
+            "NONE": 66.38297872340425
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.6060191518467852,
+          "macro_f1": 0.5708866608854497,
+          "weighted_f1": 0.6220818456304733,
+          "macro_precision": 0.5719586586253252,
+          "macro_recall": 0.6058486888751368,
+          "per_class_f1": {
+            "FAVOR": 0.4460431654676259,
+            "AGAINST": 0.5657370517928287,
+            "NONE": 0.7008797653958945
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.45692259073257446,
+            "normalized_entropy_mean": 0.4159088432788849,
+            "confidence_mean": 0.809651792049408,
+            "probability_margin_mean": 0.6527814865112305,
+            "logit_margin_mean": 2.405388593673706,
+            "non_label_probability_mean": 0.43396735191345215,
+            "label_error_rate": 0.39398086071014404,
+            "confidence_gt_0_99_fraction": 0.10807113349437714
+          },
+          "accuracy_pct": 60.601915184678525,
+          "macro_f1_pct": 57.08866608854497,
+          "weighted_f1_pct": 62.20818456304733,
+          "macro_precision_pct": 57.19586586253252,
+          "macro_recall_pct": 60.58486888751368,
+          "per_class_f1_pct": {
+            "FAVOR": 44.60431654676259,
+            "AGAINST": 56.573705179282875,
+            "NONE": 70.08797653958945
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.593423019431988,
+          "macro_f1": 0.5209374502576362,
+          "weighted_f1": 0.6010080182781625,
+          "macro_precision": 0.5189165362575767,
+          "macro_recall": 0.5281205827508293,
+          "per_class_f1": {
+            "FAVOR": 0.3782051282051282,
+            "AGAINST": 0.4304635761589404,
+            "NONE": 0.7541436464088398
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6115072965621948,
+            "normalized_entropy_mean": 0.5566179156303406,
+            "confidence_mean": 0.7381869554519653,
+            "probability_margin_mean": 0.539183497428894,
+            "logit_margin_mean": 1.7341938018798828,
+            "non_label_probability_mean": 0.46348246932029724,
+            "label_error_rate": 0.4065769910812378,
+            "confidence_gt_0_99_fraction": 0.03437967225909233
+          },
+          "accuracy_pct": 59.342301943198805,
+          "macro_f1_pct": 52.09374502576362,
+          "weighted_f1_pct": 60.100801827816255,
+          "macro_precision_pct": 51.89165362575767,
+          "macro_recall_pct": 52.81205827508293,
+          "per_class_f1_pct": {
+            "FAVOR": 37.82051282051282,
+            "AGAINST": 43.04635761589404,
+            "NONE": 75.41436464088397
+          },
+          "gain_over_initial_macro_f1": 0.2777897185511842
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6177062374245473,
+          "macro_f1": 0.51068222208604,
+          "weighted_f1": 0.5807299726372288,
+          "macro_precision": 0.5548305832989072,
+          "macro_recall": 0.5112522920186885,
+          "per_class_f1": {
+            "FAVOR": 0.3902439024390244,
+            "AGAINST": 0.3645833333333333,
+            "NONE": 0.7772194304857621
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5176077485084534,
+            "normalized_entropy_mean": 0.4711468815803528,
+            "confidence_mean": 0.7850313782691956,
+            "probability_margin_mean": 0.6240450143814087,
+            "logit_margin_mean": 2.3438146114349365,
+            "non_label_probability_mean": 0.4166438579559326,
+            "label_error_rate": 0.3822937607765198,
+            "confidence_gt_0_99_fraction": 0.12877263128757477
+          },
+          "accuracy_pct": 61.77062374245473,
+          "macro_f1_pct": 51.068222208604,
+          "weighted_f1_pct": 58.07299726372288,
+          "macro_precision_pct": 55.483058329890724,
+          "macro_recall_pct": 51.12522920186885,
+          "per_class_f1_pct": {
+            "FAVOR": 39.02439024390244,
+            "AGAINST": 36.45833333333333,
+            "NONE": 77.72194304857621
+          },
+          "gain_over_initial_macro_f1": 0.28560302454195674
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.6438631790744467,
+          "macro_f1": 0.5830203470868432,
+          "weighted_f1": 0.6469765780489458,
+          "macro_precision": 0.5805097250167672,
+          "macro_recall": 0.5926069747908829,
+          "per_class_f1": {
+            "FAVOR": 0.4072398190045249,
+            "AGAINST": 0.5533596837944664,
+            "NONE": 0.7884615384615384
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5914523005485535,
+            "normalized_entropy_mean": 0.5383630990982056,
+            "confidence_mean": 0.7525761127471924,
+            "probability_margin_mean": 0.5736372470855713,
+            "logit_margin_mean": 1.9367353916168213,
+            "non_label_probability_mean": 0.414274126291275,
+            "label_error_rate": 0.35613682866096497,
+            "confidence_gt_0_99_fraction": 0.05030181258916855
+          },
+          "accuracy_pct": 64.38631790744466,
+          "macro_f1_pct": 58.302034708684324,
+          "weighted_f1_pct": 64.69765780489458,
+          "macro_precision_pct": 58.050972501676725,
+          "macro_recall_pct": 59.260697479088286,
+          "per_class_f1_pct": {
+            "FAVOR": 40.723981900452486,
+            "AGAINST": 55.33596837944664,
+            "NONE": 78.84615384615384
+          },
+          "gain_over_initial_macro_f1": 0.27826065087256996
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6345885634588564,
+          "macro_f1": 0.5595281673859019,
+          "weighted_f1": 0.638032104491234,
+          "macro_precision": 0.5717987761592412,
+          "macro_recall": 0.5878548852627841,
+          "per_class_f1": {
+            "FAVOR": 0.49258160237388726,
+            "AGAINST": 0.4169611307420495,
+            "NONE": 0.769041769041769
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5889800786972046,
+            "normalized_entropy_mean": 0.5361127853393555,
+            "confidence_mean": 0.7500669956207275,
+            "probability_margin_mean": 0.5655639171600342,
+            "logit_margin_mean": 1.9562925100326538,
+            "non_label_probability_mean": 0.42523637413978577,
+            "label_error_rate": 0.3654114305973053,
+            "confidence_gt_0_99_fraction": 0.06276150792837143
+          },
+          "accuracy_pct": 63.458856345885636,
+          "macro_f1_pct": 55.952816738590194,
+          "weighted_f1_pct": 63.803210449123405,
+          "macro_precision_pct": 57.17987761592413,
+          "macro_recall_pct": 58.78548852627841,
+          "per_class_f1_pct": {
+            "FAVOR": 49.25816023738873,
+            "AGAINST": 41.69611307420495,
+            "NONE": 76.90417690417691
+          },
+          "gain_over_initial_macro_f1": 0.3794309080940118
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.627906976744186,
+          "macro_f1": 0.5375879561446572,
+          "weighted_f1": 0.6298853274227457,
+          "macro_precision": 0.5360307596311781,
+          "macro_recall": 0.5415487326995473,
+          "per_class_f1": {
+            "FAVOR": 0.3238095238095238,
+            "AGAINST": 0.5142857142857142,
+            "NONE": 0.7746686303387335
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6485961079597473,
+            "normalized_entropy_mean": 0.5903776288032532,
+            "confidence_mean": 0.7230392694473267,
+            "probability_margin_mean": 0.5233966708183289,
+            "logit_margin_mean": 1.6308053731918335,
+            "non_label_probability_mean": 0.42467841506004333,
+            "label_error_rate": 0.3720930218696594,
+            "confidence_gt_0_99_fraction": 0.009966777637600899
+          },
+          "accuracy_pct": 62.7906976744186,
+          "macro_f1_pct": 53.75879561446572,
+          "weighted_f1_pct": 62.98853274227457,
+          "macro_precision_pct": 53.60307596311781,
+          "macro_recall_pct": 54.15487326995473,
+          "per_class_f1_pct": {
+            "FAVOR": 32.38095238095238,
+            "AGAINST": 51.42857142857142,
+            "NONE": 77.46686303387335
+          },
+          "gain_over_initial_macro_f1": 0.22448876707647586
+        }
+      ],
+      "accuracy": 0.5909732016925247,
+      "macro_f1": 0.5623847015153913,
+      "weighted_f1": 0.6111713102785713,
+      "macro_precision": 0.5740147814984897,
+      "macro_recall": 0.5980317297771182,
+      "per_class_f1": {
+        "FAVOR": 0.458295142071494,
+        "AGAINST": 0.5291095890410958,
+        "NONE": 0.699749373433584
+      },
+      "accuracy_pct": 59.09732016925246,
+      "macro_f1_pct": 56.23847015153913,
+      "weighted_f1_pct": 61.11713102785713,
+      "macro_precision_pct": 57.40147814984897,
+      "macro_recall_pct": 59.80317297771182,
+      "per_class_f1_pct": {
+        "FAVOR": 45.8295142071494,
+        "AGAINST": 52.910958904109584,
+        "NONE": 69.9749373433584
+      },
+      "mean_old_target_macro_f1": 0.548384401916176,
+      "new_target_macro_f1": 0.5708866608854497,
+      "mean_unseen_macro_f1": 0.5423512285922156
+    },
+    {
+      "after_task": 4,
+      "best_epoch": 13,
+      "best_dev_macro_f1": 0.6924758132722735,
+      "losses": {
+        "current_ce": 0.5074159176203242,
+        "replay_ce": 0.32588071870176416,
+        "total": 0.8332966353809624,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 256,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 1713152,
+        "approx_record_python_overhead_bytes": 256523,
+        "approx_tracking_python_overhead_bytes": 40106,
+        "approx_payload_plus_python_bytes": 2009781,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 88,
+          "1": 84,
+          "2": 84
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "3": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.4360335171222687,
+          "normalized_entropy_mean": 0.39689481258392334,
+          "confidence_mean": 0.8250858187675476,
+          "probability_margin_mean": 0.6932962536811829,
+          "logit_margin_mean": 2.6922123432159424,
+          "non_label_probability_mean": 0.22457458078861237,
+          "label_error_rate": 0.1328125,
+          "confidence_gt_0_99_fraction": 0.1328125
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 108270,
+            "unique_records_drawn": 192,
+            "maximum_draws": 1046,
+            "mean_draws_among_drawn_records": 563.90625
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.579415501905972,
+          "macro_f1": 0.5175912536463968,
+          "weighted_f1": 0.6064114746144171,
+          "macro_precision": 0.546241672557462,
+          "macro_recall": 0.5609332247676474,
+          "per_class_f1": {
+            "FAVOR": 0.42572062084257206,
+            "AGAINST": 0.4,
+            "NONE": 0.7270531400966184
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5618805885314941,
+            "normalized_entropy_mean": 0.5114457607269287,
+            "confidence_mean": 0.7670712471008301,
+            "probability_margin_mean": 0.5958190560340881,
+            "logit_margin_mean": 2.0233781337738037,
+            "non_label_probability_mean": 0.45288482308387756,
+            "label_error_rate": 0.420584499835968,
+            "confidence_gt_0_99_fraction": 0.04701397567987442
+          },
+          "accuracy_pct": 57.941550190597205,
+          "macro_f1_pct": 51.75912536463968,
+          "weighted_f1_pct": 60.64114746144171,
+          "macro_precision_pct": 54.6241672557462,
+          "macro_recall_pct": 56.09332247676474,
+          "per_class_f1_pct": {
+            "FAVOR": 42.572062084257205,
+            "AGAINST": 40.0,
+            "NONE": 72.70531400966183
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6157635467980296,
+          "macro_f1": 0.6086884095541462,
+          "weighted_f1": 0.625083205208577,
+          "macro_precision": 0.6304193449088255,
+          "macro_recall": 0.637876403721474,
+          "per_class_f1": {
+            "FAVOR": 0.5519287833827893,
+            "AGAINST": 0.6004962779156328,
+            "NONE": 0.6736401673640168
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5726776123046875,
+            "normalized_entropy_mean": 0.5212736129760742,
+            "confidence_mean": 0.7627241015434265,
+            "probability_margin_mean": 0.5853307843208313,
+            "logit_margin_mean": 1.9064550399780273,
+            "non_label_probability_mean": 0.43873366713523865,
+            "label_error_rate": 0.3842364549636841,
+            "confidence_gt_0_99_fraction": 0.02463054098188877
+          },
+          "accuracy_pct": 61.57635467980296,
+          "macro_f1_pct": 60.86884095541462,
+          "weighted_f1_pct": 62.508320520857694,
+          "macro_precision_pct": 63.04193449088255,
+          "macro_recall_pct": 63.7876403721474,
+          "per_class_f1_pct": {
+            "FAVOR": 55.19287833827893,
+            "AGAINST": 60.049627791563275,
+            "NONE": 67.36401673640168
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.5718194254445964,
+          "macro_f1": 0.5379604108595806,
+          "weighted_f1": 0.5931944847156377,
+          "macro_precision": 0.548327598246251,
+          "macro_recall": 0.577664548622031,
+          "per_class_f1": {
+            "FAVOR": 0.3987138263665595,
+            "AGAINST": 0.5405405405405406,
+            "NONE": 0.6746268656716418
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5921589136123657,
+            "normalized_entropy_mean": 0.539006233215332,
+            "confidence_mean": 0.7536558508872986,
+            "probability_margin_mean": 0.5674144625663757,
+            "logit_margin_mean": 1.7772644758224487,
+            "non_label_probability_mean": 0.4824354350566864,
+            "label_error_rate": 0.4281805753707886,
+            "confidence_gt_0_99_fraction": 0.023255813866853714
+          },
+          "accuracy_pct": 57.18194254445964,
+          "macro_f1_pct": 53.79604108595806,
+          "weighted_f1_pct": 59.319448471563774,
+          "macro_precision_pct": 54.8327598246251,
+          "macro_recall_pct": 57.7664548622031,
+          "per_class_f1_pct": {
+            "FAVOR": 39.87138263665595,
+            "AGAINST": 54.054054054054056,
+            "NONE": 67.46268656716417
+          }
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.6098654708520179,
+          "macro_f1": 0.5755763805125139,
+          "weighted_f1": 0.6315554298704419,
+          "macro_precision": 0.5938118169901654,
+          "macro_recall": 0.6089990564785146,
+          "per_class_f1": {
+            "FAVOR": 0.5380952380952381,
+            "AGAINST": 0.4563758389261745,
+            "NONE": 0.7322580645161291
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4077173173427582,
+            "normalized_entropy_mean": 0.37112027406692505,
+            "confidence_mean": 0.8340343832969666,
+            "probability_margin_mean": 0.6970971822738647,
+            "logit_margin_mean": 2.759474277496338,
+            "non_label_probability_mean": 0.41122403740882874,
+            "label_error_rate": 0.3901345431804657,
+            "confidence_gt_0_99_fraction": 0.16442450881004333
+          },
+          "accuracy_pct": 60.98654708520179,
+          "macro_f1_pct": 57.557638051251395,
+          "weighted_f1_pct": 63.155542987044186,
+          "macro_precision_pct": 59.38118169901654,
+          "macro_recall_pct": 60.89990564785146,
+          "per_class_f1_pct": {
+            "FAVOR": 53.80952380952381,
+            "AGAINST": 45.63758389261745,
+            "NONE": 73.22580645161291
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6116700201207244,
+          "macro_f1": 0.5309863610144577,
+          "weighted_f1": 0.6019233275469201,
+          "macro_precision": 0.5339272945614179,
+          "macro_recall": 0.5305928003054016,
+          "per_class_f1": {
+            "FAVOR": 0.39461883408071746,
+            "AGAINST": 0.3983402489626556,
+            "NONE": 0.8
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5012736320495605,
+            "normalized_entropy_mean": 0.456278920173645,
+            "confidence_mean": 0.791519284248352,
+            "probability_margin_mean": 0.6307069659233093,
+            "logit_margin_mean": 2.430574893951416,
+            "non_label_probability_mean": 0.4283437132835388,
+            "label_error_rate": 0.38832998275756836,
+            "confidence_gt_0_99_fraction": 0.13078470528125763
+          },
+          "accuracy_pct": 61.16700201207244,
+          "macro_f1_pct": 53.09863610144577,
+          "weighted_f1_pct": 60.19233275469201,
+          "macro_precision_pct": 53.39272945614179,
+          "macro_recall_pct": 53.05928003054016,
+          "per_class_f1_pct": {
+            "FAVOR": 39.46188340807175,
+            "AGAINST": 39.83402489626556,
+            "NONE": 80.0
+          },
+          "gain_over_initial_macro_f1": 0.3059071634703745
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.647887323943662,
+          "macro_f1": 0.559672155466548,
+          "weighted_f1": 0.6311520659336526,
+          "macro_precision": 0.5802168060329186,
+          "macro_recall": 0.5518570294432363,
+          "per_class_f1": {
+            "FAVOR": 0.4766355140186916,
+            "AGAINST": 0.4166666666666667,
+            "NONE": 0.7857142857142857
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5561909079551697,
+            "normalized_entropy_mean": 0.5062667727470398,
+            "confidence_mean": 0.7644000053405762,
+            "probability_margin_mean": 0.5914437770843506,
+            "logit_margin_mean": 2.1595523357391357,
+            "non_label_probability_mean": 0.40819087624549866,
+            "label_error_rate": 0.35211268067359924,
+            "confidence_gt_0_99_fraction": 0.08249496668577194
+          },
+          "accuracy_pct": 64.7887323943662,
+          "macro_f1_pct": 55.9672155466548,
+          "weighted_f1_pct": 63.11520659336526,
+          "macro_precision_pct": 58.021680603291856,
+          "macro_recall_pct": 55.18570294432364,
+          "per_class_f1_pct": {
+            "FAVOR": 47.66355140186916,
+            "AGAINST": 41.66666666666667,
+            "NONE": 78.57142857142857
+          },
+          "gain_over_initial_macro_f1": 0.25491245925227474
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6457461645746164,
+          "macro_f1": 0.5055402736610864,
+          "weighted_f1": 0.6203571164914683,
+          "macro_precision": 0.5410393835740793,
+          "macro_recall": 0.508986879337051,
+          "per_class_f1": {
+            "FAVOR": 0.3816793893129771,
+            "AGAINST": 0.328,
+            "NONE": 0.806941431670282
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.48224157094955444,
+            "normalized_entropy_mean": 0.4389551877975464,
+            "confidence_mean": 0.8040562272071838,
+            "probability_margin_mean": 0.659153401851654,
+            "logit_margin_mean": 2.6074204444885254,
+            "non_label_probability_mean": 0.3874685764312744,
+            "label_error_rate": 0.3542538285255432,
+            "confidence_gt_0_99_fraction": 0.1631799191236496
+          },
+          "accuracy_pct": 64.57461645746164,
+          "macro_f1_pct": 50.55402736610864,
+          "weighted_f1_pct": 62.03571164914683,
+          "macro_precision_pct": 54.103938357407934,
+          "macro_recall_pct": 50.8986879337051,
+          "per_class_f1_pct": {
+            "FAVOR": 38.16793893129771,
+            "AGAINST": 32.800000000000004,
+            "NONE": 80.6941431670282
+          },
+          "gain_over_initial_macro_f1": 0.3254430143691963
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.6727574750830565,
+          "macro_f1": 0.584096395156303,
+          "weighted_f1": 0.669077652397462,
+          "macro_precision": 0.6267552825152759,
+          "macro_recall": 0.6043227424254551,
+          "per_class_f1": {
+            "FAVOR": 0.4965986394557823,
+            "AGAINST": 0.43317972350230416,
+            "NONE": 0.8225108225108225
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.557586133480072,
+            "normalized_entropy_mean": 0.507536768913269,
+            "confidence_mean": 0.7663114070892334,
+            "probability_margin_mean": 0.5900353789329529,
+            "logit_margin_mean": 2.031020164489746,
+            "non_label_probability_mean": 0.39903223514556885,
+            "label_error_rate": 0.32724252343177795,
+            "confidence_gt_0_99_fraction": 0.06146179512143135
+          },
+          "accuracy_pct": 67.27574750830566,
+          "macro_f1_pct": 58.409639515630296,
+          "weighted_f1_pct": 66.9077652397462,
+          "macro_precision_pct": 62.67552825152759,
+          "macro_recall_pct": 60.43227424254552,
+          "per_class_f1_pct": {
+            "FAVOR": 49.65986394557823,
+            "AGAINST": 43.31797235023041,
+            "NONE": 82.25108225108225
+          },
+          "gain_over_initial_macro_f1": 0.27099720608812167
+        }
+      ],
+      "accuracy": 0.5926323319027181,
+      "macro_f1": 0.5653472255336895,
+      "weighted_f1": 0.6132259033450776,
+      "macro_precision": 0.579672998852943,
+      "macro_recall": 0.601262214054927,
+      "per_class_f1": {
+        "FAVOR": 0.4792626728110599,
+        "AGAINST": 0.5118483412322274,
+        "NONE": 0.7049306625577813
+      },
+      "accuracy_pct": 59.26323319027181,
+      "macro_f1_pct": 56.53472255336895,
+      "weighted_f1_pct": 61.322590334507765,
+      "macro_precision_pct": 57.967299885294295,
+      "macro_recall_pct": 60.1262214054927,
+      "per_class_f1_pct": {
+        "FAVOR": 47.926267281105986,
+        "AGAINST": 51.18483412322274,
+        "NONE": 70.49306625577813
+      },
+      "mean_old_target_macro_f1": 0.5547466913533745,
+      "new_target_macro_f1": 0.5755763805125139,
+      "mean_unseen_macro_f1": 0.5450737963245988
+    },
+    {
+      "after_task": 5,
+      "best_epoch": 14,
+      "best_dev_macro_f1": 0.6693559204020834,
+      "losses": {
+        "current_ce": 0.48910996660235384,
+        "replay_ce": 0.33173995990128746,
+        "total": 0.8208499284727233,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 320,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 2141440,
+        "approx_record_python_overhead_bytes": 320523,
+        "approx_tracking_python_overhead_bytes": 49382,
+        "approx_payload_plus_python_bytes": 2511345,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 110,
+          "1": 105,
+          "2": 105
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "3": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "4": {
+            "1": 21,
+            "0": 22,
+            "2": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.39544734358787537,
+          "normalized_entropy_mean": 0.3599516749382019,
+          "confidence_mean": 0.8429261445999146,
+          "probability_margin_mean": 0.7231758832931519,
+          "logit_margin_mean": 3.0256659984588623,
+          "non_label_probability_mean": 0.19773921370506287,
+          "label_error_rate": 0.109375,
+          "confidence_gt_0_99_fraction": 0.19374999403953552
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 134970,
+            "unique_records_drawn": 256,
+            "maximum_draws": 1160,
+            "mean_draws_among_drawn_records": 527.2265625
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.579415501905972,
+          "macro_f1": 0.5240548871063577,
+          "weighted_f1": 0.6095510306178611,
+          "macro_precision": 0.5337983263043697,
+          "macro_recall": 0.5603236431123141,
+          "per_class_f1": {
+            "FAVOR": 0.40641711229946526,
+            "AGAINST": 0.4427083333333333,
+            "NONE": 0.7230392156862745
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5879347324371338,
+            "normalized_entropy_mean": 0.5351612567901611,
+            "confidence_mean": 0.7566922903060913,
+            "probability_margin_mean": 0.5805939435958862,
+            "logit_margin_mean": 1.9748492240905762,
+            "non_label_probability_mean": 0.45906034111976624,
+            "label_error_rate": 0.420584499835968,
+            "confidence_gt_0_99_fraction": 0.06480304896831512
+          },
+          "accuracy_pct": 57.941550190597205,
+          "macro_f1_pct": 52.40548871063577,
+          "weighted_f1_pct": 60.95510306178611,
+          "macro_precision_pct": 53.37983263043697,
+          "macro_recall_pct": 56.03236431123141,
+          "per_class_f1_pct": {
+            "FAVOR": 40.64171122994652,
+            "AGAINST": 44.27083333333333,
+            "NONE": 72.30392156862744
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6141215106732348,
+          "macro_f1": 0.6095322741508692,
+          "weighted_f1": 0.6164999095251202,
+          "macro_precision": 0.6507360985159276,
+          "macro_recall": 0.6488539187559396,
+          "per_class_f1": {
+            "FAVOR": 0.5714285714285714,
+            "AGAINST": 0.6228070175438597,
+            "NONE": 0.6343612334801763
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5250445008277893,
+            "normalized_entropy_mean": 0.47791609168052673,
+            "confidence_mean": 0.7871407866477966,
+            "probability_margin_mean": 0.6287404894828796,
+            "logit_margin_mean": 2.243971824645996,
+            "non_label_probability_mean": 0.43084001541137695,
+            "label_error_rate": 0.3858785033226013,
+            "confidence_gt_0_99_fraction": 0.07717569917440414
+          },
+          "accuracy_pct": 61.412151067323485,
+          "macro_f1_pct": 60.95322741508692,
+          "weighted_f1_pct": 61.64999095251203,
+          "macro_precision_pct": 65.07360985159276,
+          "macro_recall_pct": 64.88539187559395,
+          "per_class_f1_pct": {
+            "FAVOR": 57.14285714285714,
+            "AGAINST": 62.28070175438597,
+            "NONE": 63.436123348017624
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.5677154582763337,
+          "macro_f1": 0.5252065747500773,
+          "weighted_f1": 0.5862407630106381,
+          "macro_precision": 0.5411452277016336,
+          "macro_recall": 0.5558827308911005,
+          "per_class_f1": {
+            "FAVOR": 0.33691756272401435,
+            "AGAINST": 0.5895522388059702,
+            "NONE": 0.6491499227202473
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6154546141624451,
+            "normalized_entropy_mean": 0.5602109432220459,
+            "confidence_mean": 0.739802896976471,
+            "probability_margin_mean": 0.544380784034729,
+            "logit_margin_mean": 1.7058055400848389,
+            "non_label_probability_mean": 0.48013970255851746,
+            "label_error_rate": 0.43228453397750854,
+            "confidence_gt_0_99_fraction": 0.03009575977921486
+          },
+          "accuracy_pct": 56.771545827633375,
+          "macro_f1_pct": 52.520657475007724,
+          "weighted_f1_pct": 58.62407630106381,
+          "macro_precision_pct": 54.11452277016336,
+          "macro_recall_pct": 55.588273089110054,
+          "per_class_f1_pct": {
+            "FAVOR": 33.691756272401435,
+            "AGAINST": 58.95522388059702,
+            "NONE": 64.91499227202473
+          }
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.5680119581464873,
+          "macro_f1": 0.5227643297392994,
+          "weighted_f1": 0.5978894573824456,
+          "macro_precision": 0.542135430834309,
+          "macro_recall": 0.5425219166058607,
+          "per_class_f1": {
+            "FAVOR": 0.43352601156069365,
+            "AGAINST": 0.39775910364145656,
+            "NONE": 0.7370078740157481
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5577438473701477,
+            "normalized_entropy_mean": 0.5076802968978882,
+            "confidence_mean": 0.7659112811088562,
+            "probability_margin_mean": 0.5829657316207886,
+            "logit_margin_mean": 1.9775885343551636,
+            "non_label_probability_mean": 0.4608752727508545,
+            "label_error_rate": 0.43198803067207336,
+            "confidence_gt_0_99_fraction": 0.06278026849031448
+          },
+          "accuracy_pct": 56.80119581464873,
+          "macro_f1_pct": 52.27643297392994,
+          "weighted_f1_pct": 59.78894573824456,
+          "macro_precision_pct": 54.213543083430906,
+          "macro_recall_pct": 54.25219166058607,
+          "per_class_f1_pct": {
+            "FAVOR": 43.35260115606936,
+            "AGAINST": 39.77591036414566,
+            "NONE": 73.70078740157481
+          }
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6861167002012073,
+          "macro_f1": 0.656150774073588,
+          "weighted_f1": 0.691710797521723,
+          "macro_precision": 0.6642546939333367,
+          "macro_recall": 0.6662322775071485,
+          "per_class_f1": {
+            "FAVOR": 0.5688073394495413,
+            "AGAINST": 0.6098360655737705,
+            "NONE": 0.7898089171974523
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.3554284870624542,
+            "normalized_entropy_mean": 0.32352495193481445,
+            "confidence_mean": 0.8559359312057495,
+            "probability_margin_mean": 0.7399923205375671,
+            "logit_margin_mean": 3.455352783203125,
+            "non_label_probability_mean": 0.3346247971057892,
+            "label_error_rate": 0.31388330459594727,
+            "confidence_gt_0_99_fraction": 0.27766600251197815
+          },
+          "accuracy_pct": 68.61167002012073,
+          "macro_f1_pct": 65.6150774073588,
+          "weighted_f1_pct": 69.1710797521723,
+          "macro_precision_pct": 66.42546939333367,
+          "macro_recall_pct": 66.62322775071485,
+          "per_class_f1_pct": {
+            "FAVOR": 56.88073394495413,
+            "AGAINST": 60.983606557377044,
+            "NONE": 78.98089171974523
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.5935613682092555,
+          "macro_f1": 0.5420146203957937,
+          "weighted_f1": 0.5984593507061463,
+          "macro_precision": 0.5780418887157266,
+          "macro_recall": 0.5862857109983547,
+          "per_class_f1": {
+            "FAVOR": 0.3492063492063492,
+            "AGAINST": 0.5523255813953488,
+            "NONE": 0.7245119305856833
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5350645780563354,
+            "normalized_entropy_mean": 0.4870367646217346,
+            "confidence_mean": 0.7801153063774109,
+            "probability_margin_mean": 0.6112648248672485,
+            "logit_margin_mean": 2.1120495796203613,
+            "non_label_probability_mean": 0.43990904092788696,
+            "label_error_rate": 0.4064386188983917,
+            "confidence_gt_0_99_fraction": 0.06036217138171196
+          },
+          "accuracy_pct": 59.356136820925556,
+          "macro_f1_pct": 54.201462039579376,
+          "weighted_f1_pct": 59.84593507061463,
+          "macro_precision_pct": 57.80418887157266,
+          "macro_recall_pct": 58.62857109983547,
+          "per_class_f1_pct": {
+            "FAVOR": 34.92063492063492,
+            "AGAINST": 55.23255813953488,
+            "NONE": 72.45119305856834
+          },
+          "gain_over_initial_macro_f1": 0.23725492418152044
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6122733612273361,
+          "macro_f1": 0.5534177089106765,
+          "weighted_f1": 0.6293894367263415,
+          "macro_precision": 0.5591640507229743,
+          "macro_recall": 0.575812135331972,
+          "per_class_f1": {
+            "FAVOR": 0.4063745019920319,
+            "AGAINST": 0.5136363636363637,
+            "NONE": 0.7402422611036339
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5217199325561523,
+            "normalized_entropy_mean": 0.47488993406295776,
+            "confidence_mean": 0.7838411331176758,
+            "probability_margin_mean": 0.616634726524353,
+            "logit_margin_mean": 2.231703042984009,
+            "non_label_probability_mean": 0.43201082944869995,
+            "label_error_rate": 0.38772663474082947,
+            "confidence_gt_0_99_fraction": 0.09902370721101761
+          },
+          "accuracy_pct": 61.22733612273361,
+          "macro_f1_pct": 55.341770891067654,
+          "weighted_f1_pct": 62.93894367263415,
+          "macro_precision_pct": 55.91640507229742,
+          "macro_recall_pct": 57.58121353319719,
+          "per_class_f1_pct": {
+            "FAVOR": 40.63745019920319,
+            "AGAINST": 51.36363636363637,
+            "NONE": 74.02422611036339
+          },
+          "gain_over_initial_macro_f1": 0.3733204496187864
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.5897009966777409,
+          "macro_f1": 0.5035465642860723,
+          "weighted_f1": 0.5902951747872394,
+          "macro_precision": 0.5967933424221767,
+          "macro_recall": 0.5461818248107594,
+          "per_class_f1": {
+            "FAVOR": 0.2620689655172414,
+            "AGAINST": 0.5296610169491526,
+            "NONE": 0.7189097103918228
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4813131093978882,
+            "normalized_entropy_mean": 0.4381100535392761,
+            "confidence_mean": 0.8101556897163391,
+            "probability_margin_mean": 0.6596542000770569,
+            "logit_margin_mean": 2.3278229236602783,
+            "non_label_probability_mean": 0.4401703476905823,
+            "label_error_rate": 0.41029900312423706,
+            "confidence_gt_0_99_fraction": 0.08970099687576294
+          },
+          "accuracy_pct": 58.97009966777409,
+          "macro_f1_pct": 50.35465642860723,
+          "weighted_f1_pct": 59.02951747872394,
+          "macro_precision_pct": 59.67933424221768,
+          "macro_recall_pct": 54.61818248107594,
+          "per_class_f1_pct": {
+            "FAVOR": 26.20689655172414,
+            "AGAINST": 52.96610169491526,
+            "NONE": 71.89097103918229
+          },
+          "gain_over_initial_macro_f1": 0.19044737521789096
+        }
+      ],
+      "accuracy": 0.5970239902824173,
+      "macro_f1": 0.5674671317968971,
+      "weighted_f1": 0.6150375252112608,
+      "macro_precision": 0.5786290825417294,
+      "macro_recall": 0.5952994503695862,
+      "per_class_f1": {
+        "FAVOR": 0.45639344262295084,
+        "AGAINST": 0.5387634936211972,
+        "NONE": 0.7072444591465432
+      },
+      "accuracy_pct": 59.70239902824173,
+      "macro_f1_pct": 56.74671317968971,
+      "weighted_f1_pct": 61.503752521126074,
+      "macro_precision_pct": 57.86290825417294,
+      "macro_recall_pct": 59.52994503695862,
+      "per_class_f1_pct": {
+        "FAVOR": 45.63934426229508,
+        "AGAINST": 53.876349362119726,
+        "NONE": 70.72444591465432
+      },
+      "mean_old_target_macro_f1": 0.5453895164366509,
+      "new_target_macro_f1": 0.656150774073588,
+      "mean_unseen_macro_f1": 0.5329929645308474
+    },
+    {
+      "after_task": 6,
+      "best_epoch": 10,
+      "best_dev_macro_f1": 0.720338405521968,
+      "losses": {
+        "current_ce": 0.39346076216371284,
+        "replay_ce": 0.32659643931048254,
+        "total": 0.7200572008887927,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 384,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 2569728,
+        "approx_record_python_overhead_bytes": 384523,
+        "approx_tracking_python_overhead_bytes": 57918,
+        "approx_payload_plus_python_bytes": 3012169,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 132,
+          "1": 126,
+          "2": 126
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "3": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "4": {
+            "1": 21,
+            "0": 22,
+            "2": 21
+          },
+          "5": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.37718942761421204,
+          "normalized_entropy_mean": 0.3433326184749603,
+          "confidence_mean": 0.8524602055549622,
+          "probability_margin_mean": 0.7400417923927307,
+          "logit_margin_mean": 3.149141311645508,
+          "non_label_probability_mean": 0.18575043976306915,
+          "label_error_rate": 0.1015625,
+          "confidence_gt_0_99_fraction": 0.2083333283662796
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 161640,
+            "unique_records_drawn": 320,
+            "maximum_draws": 1247,
+            "mean_draws_among_drawn_records": 505.125
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.5959339263024143,
+          "macro_f1": 0.5188683225228076,
+          "weighted_f1": 0.6165925204040423,
+          "macro_precision": 0.5353948922569951,
+          "macro_recall": 0.5561174563353214,
+          "per_class_f1": {
+            "FAVOR": 0.4380952380952381,
+            "AGAINST": 0.3673469387755102,
+            "NONE": 0.7511627906976744
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5661245584487915,
+            "normalized_entropy_mean": 0.5153087973594666,
+            "confidence_mean": 0.7628850340843201,
+            "probability_margin_mean": 0.5887271165847778,
+            "logit_margin_mean": 2.0336015224456787,
+            "non_label_probability_mean": 0.4482578635215759,
+            "label_error_rate": 0.4040660858154297,
+            "confidence_gt_0_99_fraction": 0.052096568048000336
+          },
+          "accuracy_pct": 59.593392630241425,
+          "macro_f1_pct": 51.886832252280755,
+          "weighted_f1_pct": 61.65925204040423,
+          "macro_precision_pct": 53.53948922569951,
+          "macro_recall_pct": 55.61174563353214,
+          "per_class_f1_pct": {
+            "FAVOR": 43.80952380952381,
+            "AGAINST": 36.734693877551024,
+            "NONE": 75.11627906976744
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.645320197044335,
+          "macro_f1": 0.6432218797799237,
+          "weighted_f1": 0.6518206196147575,
+          "macro_precision": 0.6680209562615343,
+          "macro_recall": 0.6820112424827673,
+          "per_class_f1": {
+            "FAVOR": 0.5813333333333334,
+            "AGAINST": 0.6774193548387096,
+            "NONE": 0.6709129511677282
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5493778586387634,
+            "normalized_entropy_mean": 0.500065267086029,
+            "confidence_mean": 0.7763292193412781,
+            "probability_margin_mean": 0.6120719313621521,
+            "logit_margin_mean": 2.0763328075408936,
+            "non_label_probability_mean": 0.40789833664894104,
+            "label_error_rate": 0.35467979311943054,
+            "confidence_gt_0_99_fraction": 0.03612479567527771
+          },
+          "accuracy_pct": 64.5320197044335,
+          "macro_f1_pct": 64.32218797799237,
+          "weighted_f1_pct": 65.18206196147574,
+          "macro_precision_pct": 66.80209562615343,
+          "macro_recall_pct": 68.20112424827673,
+          "per_class_f1_pct": {
+            "FAVOR": 58.13333333333334,
+            "AGAINST": 67.74193548387096,
+            "NONE": 67.09129511677283
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.5458276333789329,
+          "macro_f1": 0.509048437482505,
+          "weighted_f1": 0.571524225871381,
+          "macro_precision": 0.5393195817818903,
+          "macro_recall": 0.5594061359042946,
+          "per_class_f1": {
+            "FAVOR": 0.3763440860215054,
+            "AGAINST": 0.46766169154228854,
+            "NONE": 0.6831395348837209
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5945656895637512,
+            "normalized_entropy_mean": 0.5411970019340515,
+            "confidence_mean": 0.7492780089378357,
+            "probability_margin_mean": 0.559966504573822,
+            "logit_margin_mean": 1.8187594413757324,
+            "non_label_probability_mean": 0.48572203516960144,
+            "label_error_rate": 0.45417237281799316,
+            "confidence_gt_0_99_fraction": 0.03419972583651543
+          },
+          "accuracy_pct": 54.58276333789329,
+          "macro_f1_pct": 50.90484374825049,
+          "weighted_f1_pct": 57.1524225871381,
+          "macro_precision_pct": 53.931958178189035,
+          "macro_recall_pct": 55.94061359042946,
+          "per_class_f1_pct": {
+            "FAVOR": 37.634408602150536,
+            "AGAINST": 46.766169154228855,
+            "NONE": 68.31395348837209
+          }
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.6218236173393124,
+          "macro_f1": 0.5565976448016658,
+          "weighted_f1": 0.637453844631797,
+          "macro_precision": 0.5658616065300024,
+          "macro_recall": 0.5659019795151263,
+          "per_class_f1": {
+            "FAVOR": 0.46582278481012657,
+            "AGAINST": 0.41732283464566927,
+            "NONE": 0.7866473149492017
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5506909489631653,
+            "normalized_entropy_mean": 0.50126051902771,
+            "confidence_mean": 0.7715412974357605,
+            "probability_margin_mean": 0.5952329039573669,
+            "logit_margin_mean": 2.0353658199310303,
+            "non_label_probability_mean": 0.4256802201271057,
+            "label_error_rate": 0.37817639112472534,
+            "confidence_gt_0_99_fraction": 0.05979073420166969
+          },
+          "accuracy_pct": 62.18236173393124,
+          "macro_f1_pct": 55.65976448016659,
+          "weighted_f1_pct": 63.7453844631797,
+          "macro_precision_pct": 56.58616065300024,
+          "macro_recall_pct": 56.590197951512636,
+          "per_class_f1_pct": {
+            "FAVOR": 46.58227848101266,
+            "AGAINST": 41.732283464566926,
+            "NONE": 78.66473149492018
+          }
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.7183098591549296,
+          "macro_f1": 0.6908170160314242,
+          "weighted_f1": 0.722166273800608,
+          "macro_precision": 0.6889907478142773,
+          "macro_recall": 0.6992263584010083,
+          "per_class_f1": {
+            "FAVOR": 0.6339622641509434,
+            "AGAINST": 0.6285714285714286,
+            "NONE": 0.8099173553719008
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4523293375968933,
+            "normalized_entropy_mean": 0.4117279052734375,
+            "confidence_mean": 0.8199034333229065,
+            "probability_margin_mean": 0.6773160696029663,
+            "logit_margin_mean": 2.6037538051605225,
+            "non_label_probability_mean": 0.33276304602622986,
+            "label_error_rate": 0.28169015049934387,
+            "confidence_gt_0_99_fraction": 0.1428571492433548
+          },
+          "accuracy_pct": 71.83098591549296,
+          "macro_f1_pct": 69.08170160314242,
+          "weighted_f1_pct": 72.2166273800608,
+          "macro_precision_pct": 68.89907478142773,
+          "macro_recall_pct": 69.92263584010084,
+          "per_class_f1_pct": {
+            "FAVOR": 63.39622641509434,
+            "AGAINST": 62.857142857142854,
+            "NONE": 80.99173553719008
+          }
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.704225352112676,
+          "macro_f1": 0.6711953343025684,
+          "weighted_f1": 0.7165008903372609,
+          "macro_precision": 0.6757947846731897,
+          "macro_recall": 0.6882595238917077,
+          "per_class_f1": {
+            "FAVOR": 0.5833333333333334,
+            "AGAINST": 0.6146788990825688,
+            "NONE": 0.8155737704918032
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.33594465255737305,
+            "normalized_entropy_mean": 0.3057900071144104,
+            "confidence_mean": 0.8620983958244324,
+            "probability_margin_mean": 0.7446799278259277,
+            "logit_margin_mean": 3.386659860610962,
+            "non_label_probability_mean": 0.31440508365631104,
+            "label_error_rate": 0.2957746386528015,
+            "confidence_gt_0_99_fraction": 0.279678076505661
+          },
+          "accuracy_pct": 70.4225352112676,
+          "macro_f1_pct": 67.11953343025684,
+          "weighted_f1_pct": 71.65008903372609,
+          "macro_precision_pct": 67.57947846731896,
+          "macro_recall_pct": 68.82595238917078,
+          "per_class_f1_pct": {
+            "FAVOR": 58.333333333333336,
+            "AGAINST": 61.46788990825688,
+            "NONE": 81.55737704918032
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6415620641562064,
+          "macro_f1": 0.5811611741889701,
+          "weighted_f1": 0.656503177387389,
+          "macro_precision": 0.5894475656490861,
+          "macro_recall": 0.6115593245580873,
+          "per_class_f1": {
+            "FAVOR": 0.4783861671469741,
+            "AGAINST": 0.49032258064516127,
+            "NONE": 0.7747747747747747
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5211437940597534,
+            "normalized_entropy_mean": 0.4743655025959015,
+            "confidence_mean": 0.7837346792221069,
+            "probability_margin_mean": 0.6204066276550293,
+            "logit_margin_mean": 2.2673254013061523,
+            "non_label_probability_mean": 0.41896045207977295,
+            "label_error_rate": 0.3584379255771637,
+            "confidence_gt_0_99_fraction": 0.09623430669307709
+          },
+          "accuracy_pct": 64.15620641562064,
+          "macro_f1_pct": 58.116117418897005,
+          "weighted_f1_pct": 65.65031773873889,
+          "macro_precision_pct": 58.94475656490861,
+          "macro_recall_pct": 61.155932455808724,
+          "per_class_f1_pct": {
+            "FAVOR": 47.83861671469741,
+            "AGAINST": 49.03225806451613,
+            "NONE": 77.47747747747748
+          },
+          "gain_over_initial_macro_f1": 0.40106391489707993
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.6810631229235881,
+          "macro_f1": 0.6246344244013494,
+          "weighted_f1": 0.6872274465368174,
+          "macro_precision": 0.6233697194265018,
+          "macro_recall": 0.6311105791129724,
+          "per_class_f1": {
+            "FAVOR": 0.5327102803738317,
+            "AGAINST": 0.5460122699386503,
+            "NONE": 0.7951807228915663
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5537696480751038,
+            "normalized_entropy_mean": 0.504062831401825,
+            "confidence_mean": 0.7727091908454895,
+            "probability_margin_mean": 0.6039503216743469,
+            "logit_margin_mean": 2.091963529586792,
+            "non_label_probability_mean": 0.38589826226234436,
+            "label_error_rate": 0.31893688440322876,
+            "confidence_gt_0_99_fraction": 0.06810630857944489
+          },
+          "accuracy_pct": 68.10631229235881,
+          "macro_f1_pct": 62.46344244013494,
+          "weighted_f1_pct": 68.72274465368174,
+          "macro_precision_pct": 62.33697194265018,
+          "macro_recall_pct": 63.111057911297245,
+          "per_class_f1_pct": {
+            "FAVOR": 53.271028037383175,
+            "AGAINST": 54.601226993865026,
+            "NONE": 79.51807228915662
+          },
+          "gain_over_initial_macro_f1": 0.3115352353331681
+        }
+      ],
+      "accuracy": 0.629023746701847,
+      "macro_f1": 0.5936485695110606,
+      "weighted_f1": 0.645207465899181,
+      "macro_precision": 0.6048755927522418,
+      "macro_recall": 0.6181540536933946,
+      "per_class_f1": {
+        "FAVOR": 0.502127659574468,
+        "AGAINST": 0.5277310924369748,
+        "NONE": 0.7510869565217392
+      },
+      "accuracy_pct": 62.9023746701847,
+      "macro_f1_pct": 59.36485695110606,
+      "weighted_f1_pct": 64.5207465899181,
+      "macro_precision_pct": 60.48755927522418,
+      "macro_recall_pct": 61.81540536933946,
+      "per_class_f1_pct": {
+        "FAVOR": 50.212765957446805,
+        "AGAINST": 52.77310924369748,
+        "NONE": 75.10869565217392
+      },
+      "mean_old_target_macro_f1": 0.5837106601236652,
+      "new_target_macro_f1": 0.6711953343025684,
+      "mean_unseen_macro_f1": 0.6028977992951597
+    },
+    {
+      "after_task": 7,
+      "best_epoch": 10,
+      "best_dev_macro_f1": 0.7322183769722451,
+      "losses": {
+        "current_ce": 0.32668033549940684,
+        "replay_ce": 0.323589062787653,
+        "total": 0.65026939879588,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 448,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 2998016,
+        "approx_record_python_overhead_bytes": 448523,
+        "approx_tracking_python_overhead_bytes": 75982,
+        "approx_payload_plus_python_bytes": 3522521,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 154,
+          "1": 147,
+          "2": 147
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "3": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "4": {
+            "1": 21,
+            "0": 22,
+            "2": 21
+          },
+          "5": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "6": {
+            "0": 22,
+            "2": 21,
+            "1": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.3573768734931946,
+          "normalized_entropy_mean": 0.3252984285354614,
+          "confidence_mean": 0.8616639375686646,
+          "probability_margin_mean": 0.755833089351654,
+          "logit_margin_mean": 3.2950892448425293,
+          "non_label_probability_mean": 0.17298352718353271,
+          "label_error_rate": 0.09375,
+          "confidence_gt_0_99_fraction": 0.2388392835855484
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 200235,
+            "unique_records_drawn": 384,
+            "maximum_draws": 1342,
+            "mean_draws_among_drawn_records": 521.4453125
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.5616264294790343,
+          "macro_f1": 0.5033373071654504,
+          "weighted_f1": 0.5948289313011036,
+          "macro_precision": 0.5193232944869494,
+          "macro_recall": 0.5351822509774579,
+          "per_class_f1": {
+            "FAVOR": 0.37092731829573933,
+            "AGAINST": 0.4233983286908078,
+            "NONE": 0.7156862745098039
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.613728404045105,
+            "normalized_entropy_mean": 0.558639645576477,
+            "confidence_mean": 0.7421364784240723,
+            "probability_margin_mean": 0.5564258098602295,
+            "logit_margin_mean": 1.8086990118026733,
+            "non_label_probability_mean": 0.4728698432445526,
+            "label_error_rate": 0.4383735656738281,
+            "confidence_gt_0_99_fraction": 0.016518425196409225
+          },
+          "accuracy_pct": 56.16264294790343,
+          "macro_f1_pct": 50.33373071654504,
+          "weighted_f1_pct": 59.48289313011036,
+          "macro_precision_pct": 51.93232944869494,
+          "macro_recall_pct": 53.518225097745784,
+          "per_class_f1_pct": {
+            "FAVOR": 37.092731829573935,
+            "AGAINST": 42.33983286908078,
+            "NONE": 71.56862745098039
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6683087027914614,
+          "macro_f1": 0.6622509403846277,
+          "weighted_f1": 0.6751743035209551,
+          "macro_precision": 0.6745341414280966,
+          "macro_recall": 0.6940637694618098,
+          "per_class_f1": {
+            "FAVOR": 0.6011560693641619,
+            "AGAINST": 0.675392670157068,
+            "NONE": 0.710204081632653
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5697685480117798,
+            "normalized_entropy_mean": 0.5186256766319275,
+            "confidence_mean": 0.7658129930496216,
+            "probability_margin_mean": 0.5957961082458496,
+            "logit_margin_mean": 2.0271718502044678,
+            "non_label_probability_mean": 0.4024544656276703,
+            "label_error_rate": 0.33169129490852356,
+            "confidence_gt_0_99_fraction": 0.04433497413992882
+          },
+          "accuracy_pct": 66.83087027914614,
+          "macro_f1_pct": 66.22509403846277,
+          "weighted_f1_pct": 67.5174303520955,
+          "macro_precision_pct": 67.45341414280966,
+          "macro_recall_pct": 69.40637694618098,
+          "per_class_f1_pct": {
+            "FAVOR": 60.115606936416185,
+            "AGAINST": 67.5392670157068,
+            "NONE": 71.0204081632653
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.5348837209302325,
+          "macro_f1": 0.506138930521505,
+          "weighted_f1": 0.5644316262710763,
+          "macro_precision": 0.5363177060458532,
+          "macro_recall": 0.5513814633332544,
+          "per_class_f1": {
+            "FAVOR": 0.36,
+            "AGAINST": 0.507399577167019,
+            "NONE": 0.651017214397496
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6647204756736755,
+            "normalized_entropy_mean": 0.6050546169281006,
+            "confidence_mean": 0.7165634036064148,
+            "probability_margin_mean": 0.5073044896125793,
+            "logit_margin_mean": 1.519469141960144,
+            "non_label_probability_mean": 0.5034641623497009,
+            "label_error_rate": 0.4651162922382355,
+            "confidence_gt_0_99_fraction": 0.008207933977246284
+          },
+          "accuracy_pct": 53.48837209302325,
+          "macro_f1_pct": 50.6138930521505,
+          "weighted_f1_pct": 56.44316262710763,
+          "macro_precision_pct": 53.63177060458531,
+          "macro_recall_pct": 55.138146333325444,
+          "per_class_f1_pct": {
+            "FAVOR": 36.0,
+            "AGAINST": 50.7399577167019,
+            "NONE": 65.10172143974961
+          }
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.585949177877429,
+          "macro_f1": 0.5335110599633813,
+          "weighted_f1": 0.6113037135250624,
+          "macro_precision": 0.5452708774779506,
+          "macro_recall": 0.5495730653403316,
+          "per_class_f1": {
+            "FAVOR": 0.45595854922279794,
+            "AGAINST": 0.39072847682119205,
+            "NONE": 0.7538461538461538
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6047636866569519,
+            "normalized_entropy_mean": 0.5504795908927917,
+            "confidence_mean": 0.748213529586792,
+            "probability_margin_mean": 0.5606890916824341,
+            "logit_margin_mean": 1.7972005605697632,
+            "non_label_probability_mean": 0.4562969505786896,
+            "label_error_rate": 0.414050817489624,
+            "confidence_gt_0_99_fraction": 0.026905829086899757
+          },
+          "accuracy_pct": 58.594917787742894,
+          "macro_f1_pct": 53.351105996338134,
+          "weighted_f1_pct": 61.13037135250624,
+          "macro_precision_pct": 54.52708774779506,
+          "macro_recall_pct": 54.95730653403316,
+          "per_class_f1_pct": {
+            "FAVOR": 45.59585492227979,
+            "AGAINST": 39.0728476821192,
+            "NONE": 75.38461538461539
+          }
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.6941649899396378,
+          "macro_f1": 0.6670032162051379,
+          "weighted_f1": 0.6981619804330125,
+          "macro_precision": 0.6657439573568605,
+          "macro_recall": 0.678462875588889,
+          "per_class_f1": {
+            "FAVOR": 0.63003663003663,
+            "AGAINST": 0.5843621399176955,
+            "NONE": 0.7866108786610879
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5013833045959473,
+            "normalized_entropy_mean": 0.4563787579536438,
+            "confidence_mean": 0.7994805574417114,
+            "probability_margin_mean": 0.649971067905426,
+            "logit_margin_mean": 2.2927253246307373,
+            "non_label_probability_mean": 0.3606545031070709,
+            "label_error_rate": 0.3058350086212158,
+            "confidence_gt_0_99_fraction": 0.06639838963747025
+          },
+          "accuracy_pct": 69.41649899396378,
+          "macro_f1_pct": 66.70032162051379,
+          "weighted_f1_pct": 69.81619804330124,
+          "macro_precision_pct": 66.57439573568605,
+          "macro_recall_pct": 67.84628755888889,
+          "per_class_f1_pct": {
+            "FAVOR": 63.003663003663,
+            "AGAINST": 58.43621399176955,
+            "NONE": 78.66108786610879
+          }
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.6639839034205232,
+          "macro_f1": 0.6430197945790835,
+          "weighted_f1": 0.6819232884115374,
+          "macro_precision": 0.658165020602945,
+          "macro_recall": 0.670512466489478,
+          "per_class_f1": {
+            "FAVOR": 0.5501618122977346,
+            "AGAINST": 0.611353711790393,
+            "NONE": 0.7675438596491229
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4826470613479614,
+            "normalized_entropy_mean": 0.439324289560318,
+            "confidence_mean": 0.8050246238708496,
+            "probability_margin_mean": 0.6494172811508179,
+            "logit_margin_mean": 2.3093760013580322,
+            "non_label_probability_mean": 0.3797515034675598,
+            "label_error_rate": 0.33601608872413635,
+            "confidence_gt_0_99_fraction": 0.08249496668577194
+          },
+          "accuracy_pct": 66.39839034205231,
+          "macro_f1_pct": 64.30197945790836,
+          "weighted_f1_pct": 68.19232884115374,
+          "macro_precision_pct": 65.8165020602945,
+          "macro_recall_pct": 67.05124664894781,
+          "per_class_f1_pct": {
+            "FAVOR": 55.016181229773466,
+            "AGAINST": 61.135371179039296,
+            "NONE": 76.75438596491229
+          }
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6806136680613668,
+          "macro_f1": 0.6414497769428494,
+          "weighted_f1": 0.6963692246229851,
+          "macro_precision": 0.6363493292053664,
+          "macro_recall": 0.6839228466912548,
+          "per_class_f1": {
+            "FAVOR": 0.5117845117845118,
+            "AGAINST": 0.6405867970660146,
+            "NONE": 0.771978021978022
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.3231838047504425,
+            "normalized_entropy_mean": 0.29417458176612854,
+            "confidence_mean": 0.8699577450752258,
+            "probability_margin_mean": 0.7648204565048218,
+            "logit_margin_mean": 3.60969614982605,
+            "non_label_probability_mean": 0.3379363417625427,
+            "label_error_rate": 0.3193863332271576,
+            "confidence_gt_0_99_fraction": 0.32078102231025696
+          },
+          "accuracy_pct": 68.06136680613668,
+          "macro_f1_pct": 64.14497769428495,
+          "weighted_f1_pct": 69.63692246229851,
+          "macro_precision_pct": 63.634932920536635,
+          "macro_recall_pct": 68.39228466912547,
+          "per_class_f1_pct": {
+            "FAVOR": 51.178451178451176,
+            "AGAINST": 64.05867970660147,
+            "NONE": 77.1978021978022
+          }
+        }
+      ],
+      "unseen_targets": [
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.6445182724252492,
+          "macro_f1": 0.5679408439558223,
+          "weighted_f1": 0.647334569445304,
+          "macro_precision": 0.6073277104741394,
+          "macro_recall": 0.5794746667275125,
+          "per_class_f1": {
+            "FAVOR": 0.39285714285714285,
+            "AGAINST": 0.537467700258398,
+            "NONE": 0.773497688751926
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5603243112564087,
+            "normalized_entropy_mean": 0.510029137134552,
+            "confidence_mean": 0.7734413743019104,
+            "probability_margin_mean": 0.6050959229469299,
+            "logit_margin_mean": 2.0016324520111084,
+            "non_label_probability_mean": 0.40749672055244446,
+            "label_error_rate": 0.35548171401023865,
+            "confidence_gt_0_99_fraction": 0.04318936914205551
+          },
+          "accuracy_pct": 64.45182724252491,
+          "macro_f1_pct": 56.79408439558223,
+          "weighted_f1_pct": 64.7334569445304,
+          "macro_precision_pct": 60.732771047413934,
+          "macro_recall_pct": 57.94746667275125,
+          "per_class_f1_pct": {
+            "FAVOR": 39.285714285714285,
+            "AGAINST": 53.746770025839794,
+            "NONE": 77.34976887519261
+          },
+          "gain_over_initial_macro_f1": 0.25484165488764104
+        }
+      ],
+      "accuracy": 0.6201464388728645,
+      "macro_f1": 0.5899354640261064,
+      "weighted_f1": 0.6395511827247186,
+      "macro_precision": 0.5979800242518385,
+      "macro_recall": 0.6201356407070289,
+      "per_class_f1": {
+        "FAVOR": 0.488135593220339,
+        "AGAINST": 0.5473508552357113,
+        "NONE": 0.7343199436222692
+      },
+      "accuracy_pct": 62.01464388728645,
+      "macro_f1_pct": 58.99354640261064,
+      "weighted_f1_pct": 63.95511827247186,
+      "macro_precision_pct": 59.79800242518385,
+      "macro_recall_pct": 62.013564070702884,
+      "per_class_f1_pct": {
+        "FAVOR": 48.8135593220339,
+        "AGAINST": 54.73508552357112,
+        "NONE": 73.43199436222692
+      },
+      "mean_old_target_macro_f1": 0.5858768748031976,
+      "new_target_macro_f1": 0.6414497769428494,
+      "mean_unseen_macro_f1": 0.5679408439558223
+    },
+    {
+      "after_task": 8,
+      "best_epoch": 9,
+      "best_dev_macro_f1": 0.7866824552780137,
+      "losses": {
+        "current_ce": 0.3173958061956892,
+        "replay_ce": 0.324214373032252,
+        "total": 0.6416101797538645,
+        "reference_prediction_disagreement": null
+      },
+      "memory": {
+        "size": 512,
+        "samples_per_task": 64,
+        "selection": "balanced",
+        "logit_source": "checkpoint",
+        "fixed_reservoir_capacity": null,
+        "reservoir_unique_observations": 0,
+        "reservoir_dedup_identity_count": 0,
+        "payload_bytes": 3426304,
+        "approx_record_python_overhead_bytes": 513067,
+        "approx_tracking_python_overhead_bytes": 84838,
+        "approx_payload_plus_python_bytes": 4024209,
+        "metadata_caveat": "sys.getsizeof recursive estimates; excludes allocator/RNG/process overhead. Unique-ID and exposure trackers grow with observed examples, outside tensor cap.",
+        "payload_excludes": "Python objects, identity/exposure trackers, serialization overhead",
+        "label_counts": {
+          "0": 176,
+          "1": 168,
+          "2": 168
+        },
+        "task_label_counts": {
+          "0": {
+            "0": 22,
+            "1": 21,
+            "2": 21
+          },
+          "1": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "2": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "3": {
+            "1": 21,
+            "2": 21,
+            "0": 22
+          },
+          "4": {
+            "1": 21,
+            "0": 22,
+            "2": 21
+          },
+          "5": {
+            "2": 21,
+            "0": 22,
+            "1": 21
+          },
+          "6": {
+            "0": 22,
+            "2": 21,
+            "1": 21
+          },
+          "7": {
+            "0": 22,
+            "2": 21,
+            "1": 21
+          }
+        },
+        "teacher_diagnostics": {
+          "entropy_nats_mean": 0.3365868926048279,
+          "normalized_entropy_mean": 0.30637457966804504,
+          "confidence_mean": 0.8716551065444946,
+          "probability_margin_mean": 0.7730265259742737,
+          "logit_margin_mean": 3.4167652130126953,
+          "non_label_probability_mean": 0.15989874303340912,
+          "label_error_rate": 0.0859375,
+          "confidence_gt_0_99_fraction": 0.25390625
+        },
+        "exposures": {
+          "ce": {
+            "total_record_draws": 232710,
+            "unique_records_drawn": 448,
+            "maximum_draws": 1415,
+            "mean_draws_among_drawn_records": 519.4419642857143
+          },
+          "kd": {
+            "total_record_draws": 0,
+            "unique_records_drawn": 0,
+            "maximum_draws": 0,
+            "mean_draws_among_drawn_records": 0.0
+          }
+        },
+        "trajectory_selected_but_not_observed": 0
+      },
+      "per_target": [
+        {
+          "task_index": 0,
+          "target": "abortion",
+          "accuracy": 0.5743329097839899,
+          "macro_f1": 0.5078317370671269,
+          "weighted_f1": 0.604436547778878,
+          "macro_precision": 0.5180529045674329,
+          "macro_recall": 0.5336461932322498,
+          "per_class_f1": {
+            "FAVOR": 0.36553524804177545,
+            "AGAINST": 0.42613636363636365,
+            "NONE": 0.7318235995232419
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6197035312652588,
+            "normalized_entropy_mean": 0.5640784502029419,
+            "confidence_mean": 0.7410476207733154,
+            "probability_margin_mean": 0.5562332272529602,
+            "logit_margin_mean": 1.8597661256790161,
+            "non_label_probability_mean": 0.4662889838218689,
+            "label_error_rate": 0.42566707730293274,
+            "confidence_gt_0_99_fraction": 0.04955527186393738
+          },
+          "accuracy_pct": 57.433290978398986,
+          "macro_f1_pct": 50.783173706712695,
+          "weighted_f1_pct": 60.4436547778878,
+          "macro_precision_pct": 51.80529045674329,
+          "macro_recall_pct": 53.364619323224986,
+          "per_class_f1_pct": {
+            "FAVOR": 36.55352480417754,
+            "AGAINST": 42.61363636363637,
+            "NONE": 73.18235995232419
+          }
+        },
+        {
+          "task_index": 1,
+          "target": "cloning",
+          "accuracy": 0.6568144499178982,
+          "macro_f1": 0.6534429587593001,
+          "weighted_f1": 0.6612598229444784,
+          "macro_precision": 0.6659931212795152,
+          "macro_recall": 0.6890884511827561,
+          "per_class_f1": {
+            "FAVOR": 0.6062322946175638,
+            "AGAINST": 0.6736842105263158,
+            "NONE": 0.6804123711340206
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5740390419960022,
+            "normalized_entropy_mean": 0.5225128531455994,
+            "confidence_mean": 0.7656193971633911,
+            "probability_margin_mean": 0.592470645904541,
+            "logit_margin_mean": 1.962321400642395,
+            "non_label_probability_mean": 0.4051723778247833,
+            "label_error_rate": 0.34318554401397705,
+            "confidence_gt_0_99_fraction": 0.03448275849223137
+          },
+          "accuracy_pct": 65.68144499178982,
+          "macro_f1_pct": 65.34429587593002,
+          "weighted_f1_pct": 66.12598229444784,
+          "macro_precision_pct": 66.59931212795152,
+          "macro_recall_pct": 68.90884511827561,
+          "per_class_f1_pct": {
+            "FAVOR": 60.62322946175638,
+            "AGAINST": 67.36842105263158,
+            "NONE": 68.04123711340206
+          }
+        },
+        {
+          "task_index": 2,
+          "target": "death penalty",
+          "accuracy": 0.5403556771545828,
+          "macro_f1": 0.5123760081579679,
+          "weighted_f1": 0.5656778685698205,
+          "macro_precision": 0.535011418914627,
+          "macro_recall": 0.5595374569261412,
+          "per_class_f1": {
+            "FAVOR": 0.3880597014925373,
+            "AGAINST": 0.4968944099378882,
+            "NONE": 0.6521739130434783
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.6754738688468933,
+            "normalized_entropy_mean": 0.6148427724838257,
+            "confidence_mean": 0.70933997631073,
+            "probability_margin_mean": 0.4963008463382721,
+            "logit_margin_mean": 1.4940080642700195,
+            "non_label_probability_mean": 0.5014597773551941,
+            "label_error_rate": 0.4596443176269531,
+            "confidence_gt_0_99_fraction": 0.010943912900984287
+          },
+          "accuracy_pct": 54.03556771545828,
+          "macro_f1_pct": 51.23760081579679,
+          "weighted_f1_pct": 56.56778685698205,
+          "macro_precision_pct": 53.5011418914627,
+          "macro_recall_pct": 55.95374569261412,
+          "per_class_f1_pct": {
+            "FAVOR": 38.80597014925373,
+            "AGAINST": 49.68944099378882,
+            "NONE": 65.21739130434783
+          }
+        },
+        {
+          "task_index": 3,
+          "target": "gun control",
+          "accuracy": 0.6038863976083707,
+          "macro_f1": 0.558596649145355,
+          "weighted_f1": 0.6249793907733273,
+          "macro_precision": 0.563585841420893,
+          "macro_recall": 0.5792135049296941,
+          "per_class_f1": {
+            "FAVOR": 0.48158640226628896,
+            "AGAINST": 0.44648318042813456,
+            "NONE": 0.7477203647416414
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5748550891876221,
+            "normalized_entropy_mean": 0.5232556462287903,
+            "confidence_mean": 0.7637447714805603,
+            "probability_margin_mean": 0.5874185562133789,
+            "logit_margin_mean": 1.9653862714767456,
+            "non_label_probability_mean": 0.43828949332237244,
+            "label_error_rate": 0.3961136043071747,
+            "confidence_gt_0_99_fraction": 0.04035874456167221
+          },
+          "accuracy_pct": 60.38863976083707,
+          "macro_f1_pct": 55.8596649145355,
+          "weighted_f1_pct": 62.49793907733273,
+          "macro_precision_pct": 56.3585841420893,
+          "macro_recall_pct": 57.92135049296942,
+          "per_class_f1_pct": {
+            "FAVOR": 48.1586402266289,
+            "AGAINST": 44.64831804281346,
+            "NONE": 74.77203647416414
+          }
+        },
+        {
+          "task_index": 4,
+          "target": "marijuana legalization",
+          "accuracy": 0.710261569416499,
+          "macro_f1": 0.6717483695077329,
+          "weighted_f1": 0.7100988799453041,
+          "macro_precision": 0.6720600473721272,
+          "macro_recall": 0.6715255867798241,
+          "per_class_f1": {
+            "FAVOR": 0.5882352941176471,
+            "AGAINST": 0.6104417670682731,
+            "NONE": 0.8165680473372781
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.5285828113555908,
+            "normalized_entropy_mean": 0.4811367988586426,
+            "confidence_mean": 0.7879376411437988,
+            "probability_margin_mean": 0.6292440295219421,
+            "logit_margin_mean": 2.1497251987457275,
+            "non_label_probability_mean": 0.3523857593536377,
+            "label_error_rate": 0.28973841667175293,
+            "confidence_gt_0_99_fraction": 0.04828973859548569
+          },
+          "accuracy_pct": 71.0261569416499,
+          "macro_f1_pct": 67.17483695077328,
+          "weighted_f1_pct": 71.0098879945304,
+          "macro_precision_pct": 67.20600473721272,
+          "macro_recall_pct": 67.15255867798241,
+          "per_class_f1_pct": {
+            "FAVOR": 58.82352941176471,
+            "AGAINST": 61.044176706827315,
+            "NONE": 81.65680473372781
+          }
+        },
+        {
+          "task_index": 5,
+          "target": "minimum wage",
+          "accuracy": 0.6921529175050302,
+          "macro_f1": 0.6581487831816888,
+          "weighted_f1": 0.7048937515973958,
+          "macro_precision": 0.6590083061131674,
+          "macro_recall": 0.6745550147848999,
+          "per_class_f1": {
+            "FAVOR": 0.5591397849462365,
+            "AGAINST": 0.6079295154185022,
+            "NONE": 0.8073770491803278
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4992223381996155,
+            "normalized_entropy_mean": 0.45441174507141113,
+            "confidence_mean": 0.8012313842773438,
+            "probability_margin_mean": 0.6521517038345337,
+            "logit_margin_mean": 2.3329920768737793,
+            "non_label_probability_mean": 0.35882648825645447,
+            "label_error_rate": 0.3078470826148987,
+            "confidence_gt_0_99_fraction": 0.08853118866682053
+          },
+          "accuracy_pct": 69.21529175050301,
+          "macro_f1_pct": 65.81487831816888,
+          "weighted_f1_pct": 70.48937515973958,
+          "macro_precision_pct": 65.90083061131674,
+          "macro_recall_pct": 67.45550147848999,
+          "per_class_f1_pct": {
+            "FAVOR": 55.91397849462365,
+            "AGAINST": 60.792951541850215,
+            "NONE": 80.73770491803278
+          }
+        },
+        {
+          "task_index": 6,
+          "target": "nuclear energy",
+          "accuracy": 0.6820083682008368,
+          "macro_f1": 0.638059054220664,
+          "weighted_f1": 0.6950602755588347,
+          "macro_precision": 0.6358050952878539,
+          "macro_recall": 0.676499551711185,
+          "per_class_f1": {
+            "FAVOR": 0.50187265917603,
+            "AGAINST": 0.639080459770115,
+            "NONE": 0.773224043715847
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.4429568648338318,
+            "normalized_entropy_mean": 0.40319669246673584,
+            "confidence_mean": 0.8245679140090942,
+            "probability_margin_mean": 0.6870241761207581,
+            "logit_margin_mean": 2.6605019569396973,
+            "non_label_probability_mean": 0.35573264956474304,
+            "label_error_rate": 0.3179916441440582,
+            "confidence_gt_0_99_fraction": 0.15341702103614807
+          },
+          "accuracy_pct": 68.20083682008368,
+          "macro_f1_pct": 63.8059054220664,
+          "weighted_f1_pct": 69.50602755588346,
+          "macro_precision_pct": 63.58050952878539,
+          "macro_recall_pct": 67.6499551711185,
+          "per_class_f1_pct": {
+            "FAVOR": 50.187265917603,
+            "AGAINST": 63.9080459770115,
+            "NONE": 77.3224043715847
+          }
+        },
+        {
+          "task_index": 7,
+          "target": "school uniforms",
+          "accuracy": 0.7574750830564784,
+          "macro_f1": 0.7219511515637366,
+          "weighted_f1": 0.7622898856374793,
+          "macro_precision": 0.7098824786324786,
+          "macro_recall": 0.7399584848290589,
+          "per_class_f1": {
+            "FAVOR": 0.6610878661087866,
+            "AGAINST": 0.673202614379085,
+            "NONE": 0.8315629742033384
+          },
+          "logit_diagnostics": {
+            "entropy_nats_mean": 0.3865303695201874,
+            "normalized_entropy_mean": 0.35183510184288025,
+            "confidence_mean": 0.8443425893783569,
+            "probability_margin_mean": 0.7188910245895386,
+            "logit_margin_mean": 3.037036895751953,
+            "non_label_probability_mean": 0.2945995330810547,
+            "label_error_rate": 0.2425249218940735,
+            "confidence_gt_0_99_fraction": 0.22757475078105927
+          },
+          "accuracy_pct": 75.74750830564784,
+          "macro_f1_pct": 72.19511515637366,
+          "weighted_f1_pct": 76.22898856374793,
+          "macro_precision_pct": 70.98824786324785,
+          "macro_recall_pct": 73.99584848290588,
+          "per_class_f1_pct": {
+            "FAVOR": 66.10878661087865,
+            "AGAINST": 67.3202614379085,
+            "NONE": 83.15629742033383
+          }
+        }
+      ],
+      "unseen_targets": [],
+      "accuracy": 0.64454883538853,
+      "macro_f1": 0.6096493783818401,
+      "weighted_f1": 0.6597743883585705,
+      "macro_precision": 0.6082902827915219,
+      "macro_recall": 0.6353451056743691,
+      "per_class_f1": {
+        "FAVOR": 0.5075602778912954,
+        "AGAINST": 0.56759695541863,
+        "NONE": 0.7537909018355946
+      },
+      "accuracy_pct": 64.454883538853,
+      "macro_f1_pct": 60.96493783818401,
+      "weighted_f1_pct": 65.97743883585704,
+      "macro_precision_pct": 60.82902827915218,
+      "macro_recall_pct": 63.53451056743691,
+      "per_class_f1_pct": {
+        "FAVOR": 50.75602778912954,
+        "AGAINST": 56.759695541862996,
+        "NONE": 75.37909018355946
+      },
+      "mean_old_target_macro_f1": 0.6000290800056909,
+      "new_target_macro_f1": 0.7219511515637366,
+      "mean_unseen_macro_f1": null
+    }
+  ],
+  "summary": {
+    "final_mean_target_macro_f1": 0.6152693389504464,
+    "average_forgetting": 0.03396632841556646,
+    "backward_transfer": -0.029014008135875576,
+    "final_mean_target_macro_f1_pct": 61.52693389504464,
+    "average_forgetting_pct": 3.396632841556646,
+    "backward_transfer_pct": -2.9014008135875575,
+    "final_pooled_accuracy": 0.64454883538853,
+    "final_pooled_accuracy_pct": 64.454883538853,
+    "final_pooled_macro_f1": 0.6096493783818401,
+    "final_pooled_macro_f1_pct": 60.96493783818401,
+    "final_pooled_weighted_f1": 0.6597743883585705,
+    "final_pooled_weighted_f1_pct": 65.97743883585704,
+    "final_pooled_macro_precision": 0.6082902827915219,
+    "final_pooled_macro_precision_pct": 60.82902827915218,
+    "final_pooled_macro_recall": 0.6353451056743691,
+    "final_pooled_macro_recall_pct": 63.53451056743691,
+    "final_pooled_per_class_f1": {
+      "FAVOR": 0.5075602778912954,
+      "AGAINST": 0.56759695541863,
+      "NONE": 0.7537909018355946
+    },
+    "final_pooled_per_class_f1_pct": {
+      "FAVOR": 50.75602778912954,
+      "AGAINST": 56.759695541862996,
+      "NONE": 75.37909018355946
+    }
+  },
+  "task_resources": [
+    {
+      "task_index": 0,
+      "optimizer_steps": 675,
+      "current_example_forwards": 42405,
+      "replay_ce_example_forwards": 0,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 72.78246708831284,
+      "dev_selection_seconds": 12.440725301974453,
+      "task_training_and_memory_seconds": 87.9315930249868,
+      "train_size": 2827,
+      "class_counts": [
+        490,
+        591,
+        1746
+      ],
+      "class_weights": [
+        1.2834432125091553,
+        1.1141914129257202,
+        0.602365255355835
+      ]
+    },
+    {
+      "task_index": 1,
+      "optimizer_steps": 525,
+      "current_example_forwards": 32805,
+      "replay_ce_example_forwards": 32805,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 108.14095565734897,
+      "dev_selection_seconds": 10.673535515903495,
+      "task_training_and_memory_seconds": 121.3647481140215,
+      "train_size": 2187,
+      "class_counts": [
+        508,
+        604,
+        1075
+      ],
+      "class_weights": [
+        1.2080820798873901,
+        1.0613434314727783,
+        0.7305746674537659
+      ]
+    },
+    {
+      "task_index": 2,
+      "optimizer_steps": 630,
+      "current_example_forwards": 39405,
+      "replay_ce_example_forwards": 39405,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 128.99614945368376,
+      "dev_selection_seconds": 11.815863929921761,
+      "task_training_and_memory_seconds": 145.95946070505306,
+      "train_size": 2627,
+      "class_counts": [
+        316,
+        789,
+        1522
+      ],
+      "class_weights": [
+        1.627593755722046,
+        0.8081763386726379,
+        0.5642297863960266
+      ]
+    },
+    {
+      "task_index": 3,
+      "optimizer_steps": 570,
+      "current_example_forwards": 36060,
+      "replay_ce_example_forwards": 36060,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 117.6483165071113,
+      "dev_selection_seconds": 11.050571114639752,
+      "task_training_and_memory_seconds": 131.50782677100506,
+      "train_size": 2404,
+      "class_counts": [
+        566,
+        479,
+        1359
+      ],
+      "class_weights": [
+        1.10403573513031,
+        1.2537250518798828,
+        0.6422391533851624
+      ]
+    },
+    {
+      "task_index": 4,
+      "optimizer_steps": 420,
+      "current_example_forwards": 26700,
+      "replay_ce_example_forwards": 26700,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 88.8516008037841,
+      "dev_selection_seconds": 9.978411794872954,
+      "task_training_and_memory_seconds": 103.5911307480419,
+      "train_size": 1780,
+      "class_counts": [
+        422,
+        450,
+        908
+      ],
+      "class_weights": [
+        1.187144160270691,
+        1.1278351545333862,
+        0.6850206255912781
+      ]
+    },
+    {
+      "task_index": 5,
+      "optimizer_steps": 420,
+      "current_example_forwards": 26670,
+      "replay_ce_example_forwards": 26670,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 88.240930764121,
+      "dev_selection_seconds": 9.442030307254754,
+      "task_training_and_memory_seconds": 99.4558079020353,
+      "train_size": 1778,
+      "class_counts": [
+        414,
+        396,
+        968
+      ],
+      "class_weights": [
+        1.161259412765503,
+        1.2038910388946533,
+        0.6348493695259094
+      ]
+    },
+    {
+      "task_index": 6,
+      "optimizer_steps": 615,
+      "current_example_forwards": 38595,
+      "replay_ce_example_forwards": 38595,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 126.17997444118373,
+      "dev_selection_seconds": 11.802327703917399,
+      "task_training_and_memory_seconds": 141.0459003499709,
+      "train_size": 2573,
+      "class_counts": [
+        436,
+        613,
+        1524
+      ],
+      "class_weights": [
+        1.3495136499404907,
+        1.0406619310379028,
+        0.6098242998123169
+      ]
+    },
+    {
+      "task_index": 7,
+      "optimizer_steps": 510,
+      "current_example_forwards": 32475,
+      "replay_ce_example_forwards": 32475,
+      "replay_kd_example_forwards": 0,
+      "training_update_seconds": 106.69958007510286,
+      "dev_selection_seconds": 10.66853916598484,
+      "task_training_and_memory_seconds": 119.54125647107139,
+      "train_size": 2165,
+      "class_counts": [
+        392,
+        525,
+        1248
+      ],
+      "class_weights": [
+        1.3339546918869019,
+        1.0591591596603394,
+        0.6068861484527588
+      ]
+    }
+  ],
+  "training_membership_diagnostic": [
+    {
+      "task_index": 0,
+      "member_count": 64,
+      "nonmember_count": 2763,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.6348172276511038,
+        "macro_f1": 0.5530139131039983,
+        "weighted_f1": 0.6591643049037924,
+        "macro_precision": 0.5547827063247214,
+        "macro_recall": 0.5798289946344867,
+        "per_class_f1": {
+          "FAVOR": 0.4287974683544304,
+          "AGAINST": 0.4342663273960984,
+          "NONE": 0.7959779435614661
+        },
+        "accuracy_pct": 63.48172276511038,
+        "macro_f1_pct": 55.30139131039983,
+        "weighted_f1_pct": 65.91643049037924,
+        "macro_precision_pct": 55.47827063247214,
+        "macro_recall_pct": 57.98289946344867,
+        "per_class_f1_pct": {
+          "FAVOR": 42.879746835443036,
+          "AGAINST": 43.426632739609836,
+          "NONE": 79.59779435614661
+        }
+      }
+    },
+    {
+      "task_index": 1,
+      "member_count": 64,
+      "nonmember_count": 2123,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.682995760715968,
+        "macro_f1": 0.6721680443796073,
+        "weighted_f1": 0.6898508561624009,
+        "macro_precision": 0.6727740639100603,
+        "macro_recall": 0.6958386585609491,
+        "per_class_f1": {
+          "FAVOR": 0.6131907308377896,
+          "AGAINST": 0.6635873749037722,
+          "NONE": 0.7397260273972602
+        },
+        "accuracy_pct": 68.2995760715968,
+        "macro_f1_pct": 67.21680443796073,
+        "weighted_f1_pct": 68.9850856162401,
+        "macro_precision_pct": 67.27740639100604,
+        "macro_recall_pct": 69.5838658560949,
+        "per_class_f1_pct": {
+          "FAVOR": 61.31907308377896,
+          "AGAINST": 66.35873749037722,
+          "NONE": 73.97260273972603
+        }
+      }
+    },
+    {
+      "task_index": 2,
+      "member_count": 64,
+      "nonmember_count": 2563,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.7163480296527507,
+        "macro_f1": 0.6526882483902284,
+        "weighted_f1": 0.7301989452215906,
+        "macro_precision": 0.6410730278660824,
+        "macro_recall": 0.6941399363292952,
+        "per_class_f1": {
+          "FAVOR": 0.49443757725587145,
+          "AGAINST": 0.6422498364944408,
+          "NONE": 0.8213773314203731
+        },
+        "accuracy_pct": 71.63480296527507,
+        "macro_f1_pct": 65.26882483902284,
+        "weighted_f1_pct": 73.01989452215906,
+        "macro_precision_pct": 64.10730278660824,
+        "macro_recall_pct": 69.41399363292952,
+        "per_class_f1_pct": {
+          "FAVOR": 49.44375772558715,
+          "AGAINST": 64.22498364944408,
+          "NONE": 82.1377331420373
+        }
+      }
+    },
+    {
+      "task_index": 3,
+      "member_count": 64,
+      "nonmember_count": 2340,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.7551282051282051,
+        "macro_f1": 0.7109678363649082,
+        "weighted_f1": 0.7622191307556851,
+        "macro_precision": 0.7025807474953152,
+        "macro_recall": 0.7290553733650692,
+        "per_class_f1": {
+          "FAVOR": 0.6502283105022831,
+          "AGAINST": 0.6294896030245747,
+          "NONE": 0.853185595567867
+        },
+        "accuracy_pct": 75.51282051282051,
+        "macro_f1_pct": 71.09678363649083,
+        "weighted_f1_pct": 76.22191307556851,
+        "macro_precision_pct": 70.25807474953152,
+        "macro_recall_pct": 72.90553733650692,
+        "per_class_f1_pct": {
+          "FAVOR": 65.02283105022832,
+          "AGAINST": 62.948960302457465,
+          "NONE": 85.3185595567867
+        }
+      }
+    },
+    {
+      "task_index": 4,
+      "member_count": 64,
+      "nonmember_count": 1716,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.8199300699300699,
+        "macro_f1": 0.8027050609644539,
+        "weighted_f1": 0.8203843722078673,
+        "macro_precision": 0.8025233287161915,
+        "macro_recall": 0.8039524965201403,
+        "per_class_f1": {
+          "FAVOR": 0.7542168674698795,
+          "AGAINST": 0.7880239520958083,
+          "NONE": 0.865874363327674
+        },
+        "accuracy_pct": 81.99300699300699,
+        "macro_f1_pct": 80.27050609644539,
+        "weighted_f1_pct": 82.03843722078673,
+        "macro_precision_pct": 80.25233287161915,
+        "macro_recall_pct": 80.39524965201403,
+        "per_class_f1_pct": {
+          "FAVOR": 75.42168674698794,
+          "AGAINST": 78.80239520958084,
+          "NONE": 86.5874363327674
+        }
+      }
+    },
+    {
+      "task_index": 5,
+      "member_count": 64,
+      "nonmember_count": 1714,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.8278879813302217,
+        "macro_f1": 0.8041744177580501,
+        "weighted_f1": 0.8322287153011486,
+        "macro_precision": 0.7967499638171618,
+        "macro_recall": 0.8210855284739732,
+        "per_class_f1": {
+          "FAVOR": 0.7488789237668162,
+          "AGAINST": 0.7737617135207496,
+          "NONE": 0.8898826159865847
+        },
+        "accuracy_pct": 82.78879813302217,
+        "macro_f1_pct": 80.417441775805,
+        "weighted_f1_pct": 83.22287153011486,
+        "macro_precision_pct": 79.67499638171618,
+        "macro_recall_pct": 82.10855284739732,
+        "per_class_f1_pct": {
+          "FAVOR": 74.88789237668162,
+          "AGAINST": 77.37617135207496,
+          "NONE": 88.98826159865847
+        }
+      }
+    },
+    {
+      "task_index": 6,
+      "member_count": 64,
+      "nonmember_count": 2509,
+      "member": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "per_class_f1": {
+          "FAVOR": 1.0,
+          "AGAINST": 1.0,
+          "NONE": 1.0
+        },
+        "accuracy_pct": 100.0,
+        "macro_f1_pct": 100.0,
+        "weighted_f1_pct": 100.0,
+        "macro_precision_pct": 100.0,
+        "macro_recall_pct": 100.0,
+        "per_class_f1_pct": {
+          "FAVOR": 100.0,
+          "AGAINST": 100.0,
+          "NONE": 100.0
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.9238740534077322,
+        "macro_f1": 0.9108588846814429,
+        "weighted_f1": 0.924915207959392,
+        "macro_precision": 0.8947296988897988,
+        "macro_recall": 0.930626783383227,
+        "per_class_f1": {
+          "FAVOR": 0.8886337543053962,
+          "AGAINST": 0.8987138263665595,
+          "NONE": 0.9452290733723734
+        },
+        "accuracy_pct": 92.38740534077323,
+        "macro_f1_pct": 91.08588846814429,
+        "weighted_f1_pct": 92.4915207959392,
+        "macro_precision_pct": 89.47296988897988,
+        "macro_recall_pct": 93.0626783383227,
+        "per_class_f1_pct": {
+          "FAVOR": 88.86337543053962,
+          "AGAINST": 89.87138263665595,
+          "NONE": 94.52290733723734
+        }
+      }
+    },
+    {
+      "task_index": 7,
+      "member_count": 64,
+      "nonmember_count": 2101,
+      "member": {
+        "accuracy": 0.96875,
+        "macro_f1": 0.9686231081579919,
+        "weighted_f1": 0.96875,
+        "macro_precision": 0.9689754689754689,
+        "macro_recall": 0.9689754689754689,
+        "per_class_f1": {
+          "FAVOR": 0.9767441860465116,
+          "AGAINST": 0.9523809523809523,
+          "NONE": 0.9767441860465116
+        },
+        "accuracy_pct": 96.875,
+        "macro_f1_pct": 96.86231081579919,
+        "weighted_f1_pct": 96.875,
+        "macro_precision_pct": 96.89754689754689,
+        "macro_recall_pct": 96.89754689754689,
+        "per_class_f1_pct": {
+          "FAVOR": 97.67441860465115,
+          "AGAINST": 95.23809523809523,
+          "NONE": 97.67441860465115
+        }
+      },
+      "nonmember": {
+        "accuracy": 0.9643027129938124,
+        "macro_f1": 0.9587491636200998,
+        "weighted_f1": 0.9644582048366112,
+        "macro_precision": 0.9513930212824113,
+        "macro_recall": 0.9668863501993087,
+        "per_class_f1": {
+          "FAVOR": 0.9516339869281045,
+          "AGAINST": 0.950592885375494,
+          "NONE": 0.9740206185567011
+        },
+        "accuracy_pct": 96.43027129938125,
+        "macro_f1_pct": 95.87491636200997,
+        "weighted_f1_pct": 96.44582048366111,
+        "macro_precision_pct": 95.13930212824113,
+        "macro_recall_pct": 96.68863501993087,
+        "per_class_f1_pct": {
+          "FAVOR": 95.16339869281045,
+          "AGAINST": 95.0592885375494,
+          "NONE": 97.40206185567011
+        }
+      }
+    }
+  ],
+  "masked_target_diagnostic": [
+    {
+      "task_index": 0,
+      "accuracy": 0.6226175349428208,
+      "macro_f1": 0.3535002857659509,
+      "weighted_f1": 0.5313370312055588,
+      "macro_precision": 0.5222610722610722,
+      "macro_recall": 0.3781346507926029,
+      "per_class_f1": {
+        "FAVOR": 0.14893617021276595,
+        "AGAINST": 0.14054054054054055,
+        "NONE": 0.7710241465445462
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.3549783229827881,
+        "normalized_entropy_mean": 0.32311519980430603,
+        "confidence_mean": 0.8661324381828308,
+        "probability_margin_mean": 0.7641968131065369,
+        "logit_margin_mean": 3.211196184158325,
+        "non_label_probability_mean": 0.3935271203517914,
+        "label_error_rate": 0.37738245725631714,
+        "confidence_gt_0_99_fraction": 0.19059720635414124
+      },
+      "accuracy_pct": 62.26175349428208,
+      "macro_f1_pct": 35.350028576595086,
+      "weighted_f1_pct": 53.13370312055588,
+      "macro_precision_pct": 52.226107226107224,
+      "macro_recall_pct": 37.81346507926029,
+      "per_class_f1_pct": {
+        "FAVOR": 14.893617021276595,
+        "AGAINST": 14.054054054054054,
+        "NONE": 77.10241465445462
+      }
+    },
+    {
+      "task_index": 1,
+      "accuracy": 0.5862068965517241,
+      "macro_f1": 0.48725387974673984,
+      "weighted_f1": 0.5391743488931126,
+      "macro_precision": 0.6162035719930457,
+      "macro_recall": 0.4855461270035673,
+      "per_class_f1": {
+        "FAVOR": 0.37037037037037035,
+        "AGAINST": 0.38596491228070173,
+        "NONE": 0.7054263565891473
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.5836139917373657,
+        "normalized_entropy_mean": 0.5312283635139465,
+        "confidence_mean": 0.7583147883415222,
+        "probability_margin_mean": 0.5843847393989563,
+        "logit_margin_mean": 2.005025625228882,
+        "non_label_probability_mean": 0.4458327889442444,
+        "label_error_rate": 0.4137931168079376,
+        "confidence_gt_0_99_fraction": 0.041050903499126434
+      },
+      "accuracy_pct": 58.620689655172406,
+      "macro_f1_pct": 48.725387974673986,
+      "weighted_f1_pct": 53.91743488931125,
+      "macro_precision_pct": 61.620357199304564,
+      "macro_recall_pct": 48.55461270035673,
+      "per_class_f1_pct": {
+        "FAVOR": 37.03703703703704,
+        "AGAINST": 38.59649122807017,
+        "NONE": 70.54263565891473
+      }
+    },
+    {
+      "task_index": 2,
+      "accuracy": 0.573187414500684,
+      "macro_f1": 0.4392454284287193,
+      "weighted_f1": 0.5265516180497087,
+      "macro_precision": 0.4772270434653612,
+      "macro_recall": 0.4603021623443451,
+      "per_class_f1": {
+        "FAVOR": 0.32558139534883723,
+        "AGAINST": 0.25316455696202533,
+        "NONE": 0.7389903329752954
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.5878395438194275,
+        "normalized_entropy_mean": 0.5350745916366577,
+        "confidence_mean": 0.7581396102905273,
+        "probability_margin_mean": 0.5878213047981262,
+        "logit_margin_mean": 2.007256031036377,
+        "non_label_probability_mean": 0.4631039500236511,
+        "label_error_rate": 0.4268125891685486,
+        "confidence_gt_0_99_fraction": 0.04103967174887657
+      },
+      "accuracy_pct": 57.3187414500684,
+      "macro_f1_pct": 43.92454284287193,
+      "weighted_f1_pct": 52.655161804970874,
+      "macro_precision_pct": 47.72270434653612,
+      "macro_recall_pct": 46.03021623443451,
+      "per_class_f1_pct": {
+        "FAVOR": 32.55813953488372,
+        "AGAINST": 25.31645569620253,
+        "NONE": 73.89903329752954
+      }
+    },
+    {
+      "task_index": 3,
+      "accuracy": 0.5769805680119582,
+      "macro_f1": 0.3930283224400872,
+      "weighted_f1": 0.5150964400655497,
+      "macro_precision": 0.4509206817576781,
+      "macro_recall": 0.4069368216603393,
+      "per_class_f1": {
+        "FAVOR": 0.2901960784313726,
+        "AGAINST": 0.15204678362573099,
+        "NONE": 0.7368421052631579
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.5641231536865234,
+        "normalized_entropy_mean": 0.5134870409965515,
+        "confidence_mean": 0.7687566876411438,
+        "probability_margin_mean": 0.6007493734359741,
+        "logit_margin_mean": 2.0403335094451904,
+        "non_label_probability_mean": 0.44047385454177856,
+        "label_error_rate": 0.4230194389820099,
+        "confidence_gt_0_99_fraction": 0.044843047857284546
+      },
+      "accuracy_pct": 57.69805680119582,
+      "macro_f1_pct": 39.30283224400872,
+      "weighted_f1_pct": 51.509644006554964,
+      "macro_precision_pct": 45.09206817576781,
+      "macro_recall_pct": 40.69368216603393,
+      "per_class_f1_pct": {
+        "FAVOR": 29.01960784313726,
+        "AGAINST": 15.204678362573098,
+        "NONE": 73.68421052631578
+      }
+    },
+    {
+      "task_index": 4,
+      "accuracy": 0.5835010060362174,
+      "macro_f1": 0.4210849288168876,
+      "weighted_f1": 0.5006153761054298,
+      "macro_precision": 0.6088262910798122,
+      "macro_recall": 0.4443861359852517,
+      "per_class_f1": {
+        "FAVOR": 0.34523809523809523,
+        "AGAINST": 0.19047619047619047,
+        "NONE": 0.727540500736377
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.4434160888195038,
+        "normalized_entropy_mean": 0.40361469984054565,
+        "confidence_mean": 0.8287619948387146,
+        "probability_margin_mean": 0.6972854137420654,
+        "logit_margin_mean": 2.555482864379883,
+        "non_label_probability_mean": 0.42236897349357605,
+        "label_error_rate": 0.41649898886680603,
+        "confidence_gt_0_99_fraction": 0.09255532920360565
+      },
+      "accuracy_pct": 58.35010060362173,
+      "macro_f1_pct": 42.10849288168876,
+      "weighted_f1_pct": 50.061537610542985,
+      "macro_precision_pct": 60.882629107981224,
+      "macro_recall_pct": 44.438613598525166,
+      "per_class_f1_pct": {
+        "FAVOR": 34.523809523809526,
+        "AGAINST": 19.047619047619047,
+        "NONE": 72.7540500736377
+      }
+    },
+    {
+      "task_index": 5,
+      "accuracy": 0.5593561368209256,
+      "macro_f1": 0.3356101282653119,
+      "weighted_f1": 0.45360561715892267,
+      "macro_precision": 0.5257967218319641,
+      "macro_recall": 0.3796560928744837,
+      "per_class_f1": {
+        "FAVOR": 0.24836601307189543,
+        "AGAINST": 0.05128205128205128,
+        "NONE": 0.7071823204419889
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.39968472719192505,
+        "normalized_entropy_mean": 0.3638087213039398,
+        "confidence_mean": 0.8521512746810913,
+        "probability_margin_mean": 0.7338569760322571,
+        "logit_margin_mean": 2.7310004234313965,
+        "non_label_probability_mean": 0.4577551484107971,
+        "label_error_rate": 0.44064387679100037,
+        "confidence_gt_0_99_fraction": 0.09456740319728851
+      },
+      "accuracy_pct": 55.93561368209256,
+      "macro_f1_pct": 33.56101282653119,
+      "weighted_f1_pct": 45.36056171589227,
+      "macro_precision_pct": 52.579672183196415,
+      "macro_recall_pct": 37.96560928744837,
+      "per_class_f1_pct": {
+        "FAVOR": 24.836601307189543,
+        "AGAINST": 5.128205128205128,
+        "NONE": 70.71823204419888
+      }
+    },
+    {
+      "task_index": 6,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.5088143607015114,
+      "weighted_f1": 0.6178762633856244,
+      "macro_precision": 0.6657445025551241,
+      "macro_recall": 0.4911854872600962,
+      "per_class_f1": {
+        "FAVOR": 0.34554973821989526,
+        "AGAINST": 0.39461883408071746,
+        "NONE": 0.7862745098039216
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.4529339373111725,
+        "normalized_entropy_mean": 0.4122782349586487,
+        "confidence_mean": 0.8230361938476562,
+        "probability_margin_mean": 0.6887355446815491,
+        "logit_margin_mean": 2.595637321472168,
+        "non_label_probability_mean": 0.3619864583015442,
+        "label_error_rate": 0.3333333432674408,
+        "confidence_gt_0_99_fraction": 0.10739190876483917
+      },
+      "accuracy_pct": 66.66666666666666,
+      "macro_f1_pct": 50.88143607015114,
+      "weighted_f1_pct": 61.78762633856244,
+      "macro_precision_pct": 66.5744502555124,
+      "macro_recall_pct": 49.11854872600962,
+      "per_class_f1_pct": {
+        "FAVOR": 34.55497382198953,
+        "AGAINST": 39.46188340807175,
+        "NONE": 78.62745098039215
+      }
+    },
+    {
+      "task_index": 7,
+      "accuracy": 0.6528239202657807,
+      "macro_f1": 0.4886877828054299,
+      "weighted_f1": 0.5867907742052748,
+      "macro_precision": 0.6940038879315101,
+      "macro_recall": 0.48787098570281157,
+      "per_class_f1": {
+        "FAVOR": 0.45454545454545453,
+        "AGAINST": 0.23529411764705882,
+        "NONE": 0.7762237762237763
+      },
+      "logit_diagnostics": {
+        "entropy_nats_mean": 0.4242347478866577,
+        "normalized_entropy_mean": 0.3861550986766815,
+        "confidence_mean": 0.8386396765708923,
+        "probability_margin_mean": 0.7163978815078735,
+        "logit_margin_mean": 2.7039623260498047,
+        "non_label_probability_mean": 0.3774614632129669,
+        "label_error_rate": 0.34717607498168945,
+        "confidence_gt_0_99_fraction": 0.10465116053819656
+      },
+      "accuracy_pct": 65.28239202657808,
+      "macro_f1_pct": 48.86877828054299,
+      "weighted_f1_pct": 58.679077420527484,
+      "macro_precision_pct": 69.40038879315101,
+      "macro_recall_pct": 48.78709857028116,
+      "per_class_f1_pct": {
+        "FAVOR": 45.45454545454545,
+        "AGAINST": 23.52941176470588,
+        "NONE": 77.62237762237763
+      }
+    }
+  ],
+  "diagnostic_caveat": "Member/nonmember comparison is observational; masked targets introduce an input perturbation and do not establish relational generalization by themselves. Membership means final-resident memory membership; reservoir nonmembers may have been replayed before eviction.",
+  "storage": {
+    "checkpoint_policy": "last",
+    "checkpoints": [
+      {
+        "file": "checkpoints/task_8.pt",
+        "bytes": 455747694
+      }
+    ],
+    "checkpoint_bytes": 455747694,
+    "save_memory": false,
+    "artifacts": {},
+    "run_artifact_bytes_before_final_metrics": 461897290,
+    "checkpoint_caveat": "Checkpoint artifacts hold model weights; final EWC/NCM and optional memory state are separate. Mid-sequence optimizer/RNG resume is not implemented."
+  },
+  "metric_contract": {
+    "macro_f1": "Pooled predictions, all three labels fixed, fraction and *_pct",
+    "forgetting": "mean_j<K(max_{k=j..K-1} R[k,j] - R[K,j]); signed; final excluded",
+    "backward_transfer": "mean_j<K(R[K,j] - R[j,j]); signed",
+    "selection": "current-target dev Macro-F1 only; strict > keeps first tied epoch"
+  },
+  "status": "complete",
+  "smoke": false,
+  "config_sha256": "3bfc9dd10e05a984486bf923d3cc83bd27ef82fcd02bc8ffdfa6265e51b4c5e0",
+  "method_config_sha256": "beb83a1a5c4eff26debb031d644c861804d40d97daba9dda73bef41891a32c44",
+  "manifest_config_sha256": "cb1c0ce08802e0453a7a55b89fb05080a086104483a47fc186bb356950335cb9",
+  "efficiency": {
+    "training_wall_time_seconds": 1087.1353276640875,
+    "training_wall_time_minutes": 18.11892212773479,
+    "training_update_seconds": 837.5399747906486,
+    "includes": "Target training, checkpointing, dev/test evaluation and diagnostic inference",
+    "excludes": "Tokenizer/model download and initial bundle/model construction",
+    "peak_gpu_memory_allocated_gb": 10.399020671844482,
+    "peak_gpu_memory_reserved_gb": 10.578125
+  }
+}

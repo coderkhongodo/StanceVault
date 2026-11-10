@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "paper_final_stage": 7,
+  "seeds": [
+    12,
+    13,
+    14
+  ],
+  "orders": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "corpora": [
+    "doc",
+    "x"
+  ],
+  "trials_per_variant": 18,
+  "experiments": [
+    {
+      "id": "seqft",
+      "tier": "core",
+      "question": "Controlled sequential baseline",
+      "reviewers": [
+        "R2.1",
+        "R2.3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/seqft.yaml",
+      "sha256": "c6e8501485da24f37d7ef40e3eefd6ad48caf5ac6b576bbe7e416c43d2ef632b"
+    },
+    {
+      "id": "fusion_nomemory",
+      "tier": "core",
+      "question": "Best no-memory reference on ConTwitter in existing runs",
+      "reviewers": [
+        "R2.2"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/fusion_nomemory.yaml",
+      "sha256": "9245a19956a586f7e25ab7bd2aa19fd0b55ed0a933c05019a0165ed91834d2d4"
+    },
+    {
+      "id": "fullft_nomemory",
+      "tier": "core",
+      "question": "Stage 3 full fine-tuning reference",
+      "reviewers": [
+        "R2.2"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/fullft_nomemory.yaml",
+      "sha256": "679f0dc1ccb58f58369f0ecb2e8a86e4e56738d51245a0db69f6f9bfbe9d48d7"
+    },
+    {
+      "id": "lora_nomemory",
+      "tier": "core",
+      "question": "Stage 4 reference; change of recipe is explicit",
+      "reviewers": [
+        "R2.2"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/lora_nomemory.yaml",
+      "sha256": "86d3978eaf831974900f1608441432d3d54d826baa76e3dfb9626ec97ae3a883"
+    },
+    {
+      "id": "lora_er",
+      "tier": "core",
+      "question": "Stage 5 label replay reference",
+      "reviewers": [
+        "R2.1",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/lora_er.yaml",
+      "sha256": "a91f6ac44c581946d9371fb7f7101bc11af400108504a03c32a78762bc93ebbc"
+    },
+    {
+      "id": "lora_anchor",
+      "tier": "core",
+      "question": "Stage 6 historical checkpoint MSE reference",
+      "reviewers": [
+        "R2.5",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/lora_anchor.yaml",
+      "sha256": "dad43f2fa52ee5c428e3b14be41dcea30a23c30268aa687d446b2c500db99617"
+    },
+    {
+      "id": "stancevault",
+      "tier": "core",
+      "question": "Paper Stage 7, with controller disabled",
+      "reviewers": [
+        "R2.1",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {},
+      "config": "explore/configs/stancevault.yaml",
+      "sha256": "1cd326353a08e9696cfce068ba8af59eb9f6d97a1b302477309be5521bb37e00"
+    },
+    {
+      "id": "seqft_er_balanced",
+      "tier": "core",
+      "question": "Plain ER on BERT SeqFT at 64 records per target",
+      "reviewers": [
+        "R2.1a"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/seqft_er_balanced.yaml",
+      "sha256": "31b940eab50edcfa830774e7fccdf404f1375466f5ab7cc976c2d7c0c1d47a08"
+    },
+    {
+      "id": "derpp_reservoir",
+      "tier": "core",
+      "question": "Trajectory DER++ with two independent replay draws",
+      "reviewers": [
+        "R2.1b",
+        "R3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.selection": "reservoir",
+        "replay.logit_source": "trajectory"
+      },
+      "config": "explore/configs/derpp_reservoir.yaml",
+      "sha256": "0346db94f8537d78faa6edf68e641f285e966ef83c69260d66df14ee3967c8f0"
+    },
+    {
+      "id": "seqft_contrastive_replay",
+      "tier": "core",
+      "question": "CE + supervised contrastive ER; linear head",
+      "reviewers": [
+        "R2.1c"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": true
+      },
+      "settings": {},
+      "config": "explore/configs/seqft_contrastive_replay.yaml",
+      "sha256": "7a6057a122f47c0a4f994722c6459df6bfe81abc0289f2ef2b3cc6b508f4a0df"
+    },
+    {
+      "id": "fullft_er",
+      "tier": "core",
+      "question": "Stage 3 plus replay without LoRA",
+      "reviewers": [
+        "R2.1d",
+        "R2.2"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/fullft_er.yaml",
+      "sha256": "058c4abdff6e7da4149ca024367d814e685ec6091248887439da585446f391bf"
+    },
+    {
+      "id": "fullft_anchor",
+      "tier": "core",
+      "question": "Stage 3 plus replay and anchoring",
+      "reviewers": [
+        "R2.2"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {},
+      "config": "explore/configs/fullft_anchor.yaml",
+      "sha256": "4bcb8d72d7b9c02a99e43d8d614f14ddb151ba7e9943c7c9d951e67d77c6bfff"
+    },
+    {
+      "id": "fullft_supcon",
+      "tier": "core",
+      "question": "Entire fusion replay model without LoRA",
+      "reviewers": [
+        "R2.1d"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {},
+      "config": "explore/configs/fullft_supcon.yaml",
+      "sha256": "68287ba4cd584533f138cf147c7d6134c3482d6ffbfa822da418cda60fda0f01"
+    },
+    {
+      "id": "lora_anchor_only",
+      "tier": "core",
+      "question": "Factorial: historical MSE without replay CE",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.classification_weight": 0.0
+      },
+      "config": "explore/configs/lora_anchor_only.yaml",
+      "sha256": "248ef2cd286a5d3394744cda3ee258fc02c793bdb59432cd907b1d9e23f0e2f0"
+    },
+    {
+      "id": "lora_supcon_no_anchor",
+      "tier": "core",
+      "question": "Remove anchoring with SupCon held constant",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": true
+      },
+      "settings": {},
+      "config": "explore/configs/lora_supcon_no_anchor.yaml",
+      "sha256": "186410ee44c93264b282d4f612fee633808dc9e5fd406750cbb28d2222be8ea0"
+    },
+    {
+      "id": "ewc_seqft",
+      "tier": "extended",
+      "question": "Online diagonal empirical-Fisher EWC on the SeqFT path",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "explore.ewc_lambda": 1000.0,
+        "explore.ewc_fisher_samples": 128
+      },
+      "config": "explore/configs/ewc_seqft.yaml",
+      "sha256": "815d0f90f2a1a71a081d52b03f3d2c298be674b59c5189804d595d089f714217"
+    },
+    {
+      "id": "contrastive_ncm",
+      "tier": "extended",
+      "question": "SCR-inspired ER+SupCon with memory-based NCM inference",
+      "reviewers": [
+        "R2.1c",
+        "R3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": true
+      },
+      "settings": {
+        "explore.inference": "ncm"
+      },
+      "config": "explore/configs/contrastive_ncm.yaml",
+      "sha256": "50ac8cda76f280acd85135b9edcb597df718e4b42ac0a15010a9d0b9d36fc08d"
+    },
+    {
+      "id": "budget_16",
+      "tier": "sensitivity",
+      "question": "Buffer response curve; B=64 is stancevault",
+      "reviewers": [
+        "R1.1",
+        "R2.6",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.samples_per_task": 16
+      },
+      "config": "explore/configs/budget_16.yaml",
+      "sha256": "eee4204842b64b4d6733bbf5e91eaab44e12f17932771bcd697d8694b3ea9bb0"
+    },
+    {
+      "id": "budget_32",
+      "tier": "sensitivity",
+      "question": "Buffer response curve; B=64 is stancevault",
+      "reviewers": [
+        "R1.1",
+        "R2.6",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.samples_per_task": 32
+      },
+      "config": "explore/configs/budget_32.yaml",
+      "sha256": "83e3f91345352d01f51af8ad19779e577874614eb6eacb9b67511f387d7b00cc"
+    },
+    {
+      "id": "budget_128",
+      "tier": "sensitivity",
+      "question": "Buffer response curve; B=64 is stancevault",
+      "reviewers": [
+        "R1.1",
+        "R2.6",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.samples_per_task": 128
+      },
+      "config": "explore/configs/budget_128.yaml",
+      "sha256": "369f2afce923c78eb36bf4e6d7835afaeea503d30d2ecec3111e62cce180ab1f"
+    },
+    {
+      "id": "budget_256",
+      "tier": "sensitivity",
+      "question": "Buffer response curve; B=64 is stancevault",
+      "reviewers": [
+        "R1.1",
+        "R2.6",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.samples_per_task": 256
+      },
+      "config": "explore/configs/budget_256.yaml",
+      "sha256": "dcc728a2a2b2f4fdc627a3fb61133d1a191c96bef41d258ea90dad5db301b20c"
+    },
+    {
+      "id": "ratio_0p25",
+      "tier": "sensitivity",
+      "question": "Reduce repeated exposure to the same early-target records",
+      "reviewers": [
+        "R2.6"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.batch_ratio": 0.25
+      },
+      "config": "explore/configs/ratio_0p25.yaml",
+      "sha256": "886cbdb17a2cbf37c53e101fc2e234b0793e33504c4f81348572f90993ad4011"
+    },
+    {
+      "id": "ratio_0p5",
+      "tier": "sensitivity",
+      "question": "Reduce repeated exposure to the same early-target records",
+      "reviewers": [
+        "R2.6"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.batch_ratio": 0.5
+      },
+      "config": "explore/configs/ratio_0p5.yaml",
+      "sha256": "df97f17569da20ee3c7c846c217010e58be5513b613de2b6aff063ef69815a76"
+    },
+    {
+      "id": "random_selection",
+      "tier": "sensitivity",
+      "question": "Balanced versus uniform per-target quota",
+      "reviewers": [
+        "R2.6"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "replay.selection": "random"
+      },
+      "config": "explore/configs/random_selection.yaml",
+      "sha256": "89451ce29809970ffcc106238fc675f8a52e59b564d2dea735b28f9e8aefae2d"
+    },
+    {
+      "id": "kd_0p1",
+      "tier": "mechanism",
+      "question": "Anchoring strength; zero=lora_er, 0.5=lora_anchor",
+      "reviewers": [
+        "R2.5",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_weight": 0.1
+      },
+      "config": "explore/configs/kd_0p1.yaml",
+      "sha256": "982c786e3c43bbd6e24ba1b2d2f928bea9f9da687b32737fe3cf74528ad0b7d1"
+    },
+    {
+      "id": "kd_0p25",
+      "tier": "mechanism",
+      "question": "Anchoring strength; zero=lora_er, 0.5=lora_anchor",
+      "reviewers": [
+        "R2.5",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_weight": 0.25
+      },
+      "config": "explore/configs/kd_0p25.yaml",
+      "sha256": "9bd007dd8b49a1c136274d193f6d9fa7369c8944cb10bf259808aef5b135250f"
+    },
+    {
+      "id": "kd_1p0",
+      "tier": "mechanism",
+      "question": "Anchoring strength; zero=lora_er, 0.5=lora_anchor",
+      "reviewers": [
+        "R2.5",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_weight": 1.0
+      },
+      "config": "explore/configs/kd_1p0.yaml",
+      "sha256": "fd482d535b56c68f837ae330ca958dfc420e82b518e8166042db10e03b695d35"
+    },
+    {
+      "id": "kd_2p0",
+      "tier": "mechanism",
+      "question": "Anchoring strength; zero=lora_er, 0.5=lora_anchor",
+      "reviewers": [
+        "R2.5",
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_weight": 2.0
+      },
+      "config": "explore/configs/kd_2p0.yaml",
+      "sha256": "40feabb607a82995c7ac95742feb50c2c83d7e24f69f0da481d1fcf711690bb9"
+    },
+    {
+      "id": "er_ce_1p5",
+      "tier": "mechanism",
+      "question": "Raised hard-label loss control (not gradient matched)",
+      "reviewers": [
+        "R2.5a"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.classification_weight": 1.5
+      },
+      "config": "explore/configs/er_ce_1p5.yaml",
+      "sha256": "3d49b9fb4fabe538d85f1d4fa4a4ee5c1acfe26ec0c3630d44c2811f41508a6f"
+    },
+    {
+      "id": "er_label_smoothing",
+      "tier": "mechanism",
+      "question": "Replay CE smoothing without historical outputs",
+      "reviewers": [
+        "R2.5b"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.label_smoothing": 0.1
+      },
+      "config": "explore/configs/er_label_smoothing.yaml",
+      "sha256": "cb1c0ce08802e0453a7a55b89fb05080a086104483a47fc186bb356950335cb9"
+    },
+    {
+      "id": "anchor_kl_t2",
+      "tier": "mechanism",
+      "question": "KL(past || present) times T squared",
+      "reviewers": [
+        "R2.5c"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_type": "kl",
+        "replay.temperature": 2.0
+      },
+      "config": "explore/configs/anchor_kl_t2.yaml",
+      "sha256": "d58812a9873861356dc45837aa2954dcfeba4436d3cc89f2dee10c84d742c2f7"
+    },
+    {
+      "id": "anchor_kl_t4",
+      "tier": "mechanism",
+      "question": "KL(past || present) times T squared",
+      "reviewers": [
+        "R2.5c"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.distillation_type": "kl",
+        "replay.temperature": 4.0
+      },
+      "config": "explore/configs/anchor_kl_t4.yaml",
+      "sha256": "cdb041275f95fbc58441b0b9b1ec99d50da18719005aa9d9cae6bc73a03b1931"
+    },
+    {
+      "id": "anchor_current",
+      "tier": "mechanism",
+      "question": "Detached current-model reference; stochastic consistency control",
+      "reviewers": [
+        "R2.5d"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.logit_source": "current"
+      },
+      "config": "explore/configs/anchor_current.yaml",
+      "sha256": "ef71e78dc63fb585017c45a24b1c3fb40f9822c082235a53fdf63db445ebcb5c"
+    },
+    {
+      "id": "seqft_checkpoint_random",
+      "tier": "mechanism",
+      "question": "Quota checkpoint logits at fixed SeqFT architecture",
+      "reviewers": [
+        "R2.1b",
+        "R2.5"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.selection": "random"
+      },
+      "config": "explore/configs/seqft_checkpoint_random.yaml",
+      "sha256": "6100a907a28288a108c0e0ceca57823d1895d20c10af943b0b33d3e81b264011"
+    },
+    {
+      "id": "seqft_trajectory_quota",
+      "tier": "mechanism",
+      "question": "Isolate trajectory versus checkpoint with same random quota",
+      "reviewers": [
+        "R2.1b",
+        "R2.5"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.selection": "random",
+        "replay.logit_source": "trajectory"
+      },
+      "config": "explore/configs/seqft_trajectory_quota.yaml",
+      "sha256": "11600bdf7e0584201414fcf90a5da5f546799e14a11c81808a4c2bd9eb485266"
+    },
+    {
+      "id": "lora_trajectory_quota",
+      "tier": "mechanism",
+      "question": "Historical snapshot timing with balanced quota unchanged",
+      "reviewers": [
+        "R2.1b",
+        "R2.5"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": false
+      },
+      "settings": {
+        "replay.logit_source": "trajectory"
+      },
+      "config": "explore/configs/lora_trajectory_quota.yaml",
+      "sha256": "02560e786e6a93cff138473661cdad14c5e302967bfd7908a499b048610c990c"
+    },
+    {
+      "id": "fullft_lr_1e4",
+      "tier": "mechanism",
+      "question": "Full FT at LoRA learning rate, no memory",
+      "reviewers": [
+        "R2.2",
+        "R2.7"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "training.learning_rate": 0.0001
+      },
+      "config": "explore/configs/fullft_lr_1e4.yaml",
+      "sha256": "3552572ce9b4e65b030d5a11fab6dd83174ee59436d6179b60e4d4f0d8ee7b11"
+    },
+    {
+      "id": "lora_lr_2e5",
+      "tier": "mechanism",
+      "question": "LoRA at full-FT learning rate, no memory",
+      "reviewers": [
+        "R2.2",
+        "R2.7"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "training.learning_rate": 2e-05
+      },
+      "config": "explore/configs/lora_lr_2e5.yaml",
+      "sha256": "3a8b7fdc75a73caa13aaacf565195e9230f3b52bdfb6431e3984cf6f03181255"
+    },
+    {
+      "id": "seqft_epochs22",
+      "tier": "compute",
+      "question": "22 versus 15 epochs: approximate 1.47x epochs, measure time",
+      "reviewers": [
+        "R2.3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "training.max_epochs": 22
+      },
+      "config": "explore/configs/seqft_epochs22.yaml",
+      "sha256": "58b1d9518d62c33eeacac5c836abae849842bf8fb41bcbcbd186d2b5b55e0f89"
+    },
+    {
+      "id": "seqft_current_repeat",
+      "tier": "compute",
+      "question": "Extra current-data forward pass instead of historical replay",
+      "reviewers": [
+        "R2.3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "training.current_repeat": 2
+      },
+      "config": "explore/configs/seqft_current_repeat.yaml",
+      "sha256": "66e55982f0002bf8cd702001ff59d43e9d6003a13f05fff61df5879fb0781f50"
+    },
+    {
+      "id": "fewshot_0p1_seqft",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "explore.train_fraction": 0.1
+      },
+      "config": "explore/configs/fewshot_0p1_seqft.yaml",
+      "sha256": "0f5dc072b2e849de1002e891c4c67eaed1c85314fe22dde0fc7bdde65608855b"
+    },
+    {
+      "id": "fewshot_0p1_fullft_er",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "explore.train_fraction": 0.1
+      },
+      "config": "explore/configs/fewshot_0p1_fullft_er.yaml",
+      "sha256": "157c03188c6299e00f6af9228feb7ab1abdb93730b6b69c614d686734578df91"
+    },
+    {
+      "id": "fewshot_0p1_stancevault",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "explore.train_fraction": 0.1
+      },
+      "config": "explore/configs/fewshot_0p1_stancevault.yaml",
+      "sha256": "c8cc86ec3dfd34ede2ac6b81e8183f8cfd4e8a34278536e7a0355b8d1eee4b7f"
+    },
+    {
+      "id": "fewshot_0p25_seqft",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": false,
+        "class_balance": false,
+        "lora": false,
+        "replay": false,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "explore.train_fraction": 0.25
+      },
+      "config": "explore/configs/fewshot_0p25_seqft.yaml",
+      "sha256": "3244dde53736cd9e422c1fa7e6f3191bbb59425297a7b7c7eb2b83100e50a084"
+    },
+    {
+      "id": "fewshot_0p25_fullft_er",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": false,
+        "replay": true,
+        "anchoring": false,
+        "contrastive": false
+      },
+      "settings": {
+        "explore.train_fraction": 0.25
+      },
+      "config": "explore/configs/fewshot_0p25_fullft_er.yaml",
+      "sha256": "c898a2a52bfa55023ac48ff47e617ac724b9a3dc273242fbff227b77e14b7d1a"
+    },
+    {
+      "id": "fewshot_0p25_stancevault",
+      "tier": "robustness",
+      "question": "Stratified nested reduced training data; original dev/test untouched",
+      "reviewers": [
+        "R3"
+      ],
+      "features": {
+        "fusion": true,
+        "class_balance": true,
+        "lora": true,
+        "replay": true,
+        "anchoring": true,
+        "contrastive": true
+      },
+      "settings": {
+        "explore.train_fraction": 0.25
+      },
+      "config": "explore/configs/fewshot_0p25_stancevault.yaml",
+      "sha256": "008f6d378622e3b1719caac5be265d8f88d3562683bc418038be8807f47af91c"
+    }
+  ],
+  "selection_policy": "Predeclared interventions; dev only. Test is reporting only.",
+  "reservoir_budget": "Fixed cap B*K (512/640 at B=64); unlike quotas, may fill early.",
+  "warning": "Primary and supplementary study cohorts are analyzed separately."
+}

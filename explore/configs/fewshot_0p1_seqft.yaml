@@ -1,0 +1,27 @@
+_base_: ../../configs/base.yaml
+run:
+  name: revision_fewshot_0p1_seqft
+  output_root: explore/outputs/runs
+model:
+  stage: 7
+seed: 12
+training:
+  learning_rate: 2.0e-05
+replay:
+  selection: balanced
+  logit_source: checkpoint
+  distillation_type: mse
+  temperature: 1.0
+  label_smoothing: 0.0
+explore:
+  method: fewshot_0p1_seqft
+  features:
+    fusion: false
+    class_balance: false
+    lora: false
+    replay: false
+    anchoring: false
+    contrastive: false
+  train_fraction: 0.1
+  evaluate_unseen: true
+  target_probe: true

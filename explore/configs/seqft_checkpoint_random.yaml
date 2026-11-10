@@ -1,0 +1,27 @@
+_base_: ../../configs/base.yaml
+run:
+  name: revision_seqft_checkpoint_random
+  output_root: explore/outputs/runs
+model:
+  stage: 7
+seed: 12
+training:
+  learning_rate: 2.0e-05
+replay:
+  selection: random
+  logit_source: checkpoint
+  distillation_type: mse
+  temperature: 1.0
+  label_smoothing: 0.0
+explore:
+  method: seqft_checkpoint_random
+  features:
+    fusion: false
+    class_balance: false
+    lora: false
+    replay: true
+    anchoring: true
+    contrastive: false
+  train_fraction: 1.0
+  evaluate_unseen: true
+  target_probe: true

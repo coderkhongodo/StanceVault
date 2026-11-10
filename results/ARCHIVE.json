@@ -1,0 +1,30 @@
+{
+  "scope": {
+    "primary_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "primary_cells": 126,
+    "supplementary_configurations": 46,
+    "supplementary_cells": 828
+  },
+  "primary": {
+    "inputs": "primary/runs.csv, continual_matrix.csv, target_history.csv and task_history.csv",
+    "available": "Archived numerical cells and histories; all derived tables and paired statistics can be recomputed.",
+    "training_fidelity": "Historical launch configurations and checkpoints were not retained with the primary CSV archive. Provided recipes are runnable implementations, not a recovered exact launch record."
+  },
+  "supplementary": {
+    "metrics": "Each runs/*/metrics.json and environment.json is preserved from its completed run.",
+    "resolved_config_normalization": "Only data.root and run.output_root host paths are normalized to repository-relative locations. Original config_sha256 values identify the historical resolved configurations, not these path-normalized copies. Method fingerprints exclude host paths.",
+    "provenance_normalization": "Machine-specific Git status is omitted. Only manuscript-relevant source provenance is retained; recorded training hashes describe the original run sources.",
+    "diagnostic_slices": "diagnostics/runs contains lossless gzip CSV subsets required by the reported post-hoc probes. Predictions are identified by split/task/sample indices; no raw text is included."
+  },
+  "multiple_testing": "supplementary/multiplicity_families.json retains sorted raw p-value ledgers for the original planned Holm families. scripts/reproduce.py verifies the archived contrasts and recalculates the original adjustment, rather than narrowing the family to the published subset.",
+  "units": "Scores are percentages/percentage points unless a field states otherwise. Proper scores use raw softmax outputs; NLL uses natural logarithms.",
+  "data": "data/constance contains the local split files used by this study. Verify them with scripts/verify_data.py against data/manifest.json; no external checkout is required."
+}

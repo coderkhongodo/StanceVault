@@ -1,0 +1,27 @@
+_base_: ../../configs/base.yaml
+run:
+  name: revision_fewshot_0p25_fullft_er
+  output_root: explore/outputs/runs
+model:
+  stage: 7
+seed: 12
+training:
+  learning_rate: 2.0e-05
+replay:
+  selection: balanced
+  logit_source: checkpoint
+  distillation_type: mse
+  temperature: 1.0
+  label_smoothing: 0.0
+explore:
+  method: fewshot_0p25_fullft_er
+  features:
+    fusion: true
+    class_balance: true
+    lora: false
+    replay: true
+    anchoring: false
+    contrastive: false
+  train_fraction: 0.25
+  evaluate_unseen: true
+  target_probe: true

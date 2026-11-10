@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stancevault"
+version = "0.1.0"
+description = "Relational replay and historical decision anchoring for continual stance detection."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy==1.26.4",
+  "pandas==2.2.3",
+  "PyYAML==6.0.2",
+  "scikit-learn==1.5.2",
+  "scipy==1.14.1",
+  "safetensors==0.4.5",
+  "tensorboard==2.18.0",
+  "torch==2.6.0",
+  "tqdm==4.67.1",
+  "transformers==4.56.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.8.4"]
+
+[project.urls]
+Repository = "https://github.com/coderkhongodo/StanceVault"
+
+[project.scripts]
+bird-train = "bird_stance.cli.train:main"
+bird-verify-data = "bird_stance.cli.verify_data:main"
+bird-summarize = "bird_stance.cli.summarize:main"
+bird-ablation = "bird_stance.cli.ablation:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "explore/tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

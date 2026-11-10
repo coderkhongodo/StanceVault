@@ -1,0 +1,75 @@
+run:
+  name: revision_derpp_reservoir
+  output_root: explore/outputs/runs
+  device: auto
+  deterministic: true
+  overwrite: false
+seed: 12
+data:
+  root: data/constance
+  corpus: x
+  sequence: s1
+  max_length: 256
+  tokenization_mode: text_pair
+  timestamp_field: null
+protocol:
+  mode: paper_target_aware
+model:
+  family: trace
+  stage: 7
+  backbone: bert-base-uncased
+  num_labels: 3
+  dropout: 0.1
+  label_smoothing: 0.0
+  class_balance_beta: 0.999
+  lora_rank: 8
+  lora_alpha: 16.0
+  lora_dropout: 0.05
+  lora_last_n_layers: null
+  lora_targets:
+  - query
+  - value
+  contrastive_projection_size: 128
+training:
+  batch_size: 64
+  max_epochs: 15
+  learning_rate: 2.0e-05
+  weight_decay: 0.0
+  gradient_clip: 1.0
+  num_workers: 2
+  amp: true
+  amp_dtype: bf16
+  max_train_batches: null
+replay:
+  samples_per_task: 64
+  batch_ratio: 1.0
+  classification_weight: 1.0
+  distillation_weight: 0.5
+  contrastive_weight: 0.1
+  contrastive_temperature: 0.1
+  selection: reservoir
+  logit_source: trajectory
+  distillation_type: mse
+  temperature: 1.0
+  label_smoothing: 0.0
+update_controller:
+  warmup_steps: 16
+  smoothing: 0.05
+  sensitivity: 1.0
+  minimum: 0.5
+  maximum: 3.0
+evaluation:
+  max_eval_batches: null
+explore:
+  method: derpp_reservoir
+  features:
+    fusion: false
+    class_balance: false
+    lora: false
+    replay: true
+    anchoring: true
+    contrastive: false
+  train_fraction: 1.0
+  evaluate_unseen: true
+  target_probe: true
+  manifest_config_sha256: 0346db94f8537d78faa6edf68e641f285e966ef83c69260d66df14ee3967c8f0
