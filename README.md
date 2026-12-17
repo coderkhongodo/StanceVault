@@ -8,6 +8,11 @@ StanceVault learns target-conditioned stance detection sequentially with a share
 
 This release covers the experiments reported in the revised manuscript: the seven-stage primary study and the supplementary comparisons, sensitivity studies, and diagnostics. Primary and supplementary results are separate cohorts and are analyzed separately.
 
+## Checkpoints and code license
+
+- [Original checkpoints and training records](https://huggingface.co/PhaaNe/BIRD_checkpoint) for the seven reported stages.
+- The StanceVault source code is released under the [MIT License](LICENSE).
+
 ## Contents
 
 ```text
@@ -106,7 +111,11 @@ python -m bird_stance.cli.train \
 
 The primary recipe uses seeds `12, 13, 14`, orders `s1, s2, s3`, maximum input length 256, and at most 15 epochs per target. Full-backbone stages use learning rate `2e-5`; shared-LoRA stages use `1e-4`. The primary default budget is 64 records per target. All stages share the same released partitions. The best current-target development Macro-F1 checkpoint is restored before memory writing; test performance is used for reporting, not configuration or checkpoint selection.
 
-Training writes new artifacts under `outputs/`. The archived CSVs in `results/primary/` remain the reference numerical record for the reported primary study. The supplied stage recipes allow new training runs; the original launch configurations and checkpoints were not preserved with those CSVs, so these recipes do not establish an exact historical launch record. New training can also vary across hardware and software environments.
+The [original checkpoint archive](https://huggingface.co/PhaaNe/BIRD_checkpoint) contains the resolved configuration, runtime environment, log, metrics and selected target checkpoints for each of the 126 reported runs (Stages 1–7). These runs used GeForce RTX 3090 GPUs, Python 3.12.14, PyTorch 2.6.0 with CUDA 12.4 and Transformers 4.56.0. The resolved settings match the released stage recipes after substituting paths, corpus, order and seed.
+
+The authors fixed hyperparameters before the original runs. They used 2e-5 for Stage 3 and 1e-4 for Stage 4 without tuning the rates independently. Development macro-F1 selected the checkpoint within each run. Test scores did not guide configuration selection. The later no-memory comparison varied both learning rates separately from the original study.
+
+Training writes new artifacts under `outputs/`. The primary numerical records remain in `results/primary/`. The controlled reruns used RTX 4090 GPUs and a separate evaluation implementation. Compare stage increments within each study. Matching configuration and seed across platforms does not guarantee identical training trajectories.
 
 ## Run the supplementary study
 
